@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kisah Peperangan: Badr, Uhud, Khandaq, Khaibar, Mu'tah, Fathu Makkah, Hunain, Tabuk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Lora:ital,wght@0,400;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(25,12,0,.17)" stroke-width="3"/></pattern>
+    <pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(255,255,255,.07)" stroke-width="2"/></pattern>
+    <radialGradient id="dreamg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2c2f63"/><stop offset=".55" stop-color="#171a3c"/><stop offset="1" stop-color="#07081a"/></radialGradient>
+    <radialGradient id="pitg"><stop offset="0" stop-color="#140d06"/><stop offset=".7" stop-color="#3a2a17"/><stop offset="1" stop-color="#7a6040"/></radialGradient>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <g id="palm"><circle r="3" fill="rgba(0,0,0,.25)" cx="3" cy="3"/>
+      <g fill="#3d6e2b" stroke="#24461a" stroke-width=".8">
+      <path d="M0 0 Q6 -3 14 -1 Q7 1 0 0Z"/><path d="M0 0 Q6 -3 14 -1 Q7 1 0 0Z" transform="rotate(51)"/><path d="M0 0 Q6 -3 14 -1 Q7 1 0 0Z" transform="rotate(103)"/>
+      <path d="M0 0 Q6 -3 14 -1 Q7 1 0 0Z" transform="rotate(154)"/><path d="M0 0 Q6 -3 14 -1 Q7 1 0 0Z" transform="rotate(206)"/><path d="M0 0 Q6 -3 14 -1 Q7 1 0 0Z" transform="rotate(257)"/><path d="M0 0 Q6 -3 14 -1 Q7 1 0 0Z" transform="rotate(309)"/></g>
+      <circle r="2.4" fill="#6b4a22"/></g>
+    <g id="bush"><circle r="10" fill="#6f6a3c"/><circle r="7.5" cx="-2" cy="-2" fill="#8a8450"/><circle r="4" cx="-4" cy="-4" fill="#a39c66"/></g>
+    <g id="tent3"><path d="M-13,6 L13,6 L26,14 L0,14Z" fill="rgba(30,18,5,.28)"/>
+      <path d="M-13,6 L0,-12 L13,6Z" fill="#cdbb96" stroke="#7a6446" stroke-width="1"/>
+      <path d="M0,-12 L13,6 L17,2 L4,-16Z" fill="#a89470" stroke="#7a6446" stroke-width="1"/>
+      <path d="M-13,6 L0,-12 L4,-16 L-9,2Z" fill="#efe3c6" stroke="#7a6446" stroke-width="1"/>
+      <path d="M-3,6 L0,-3 L3,6Z" fill="#4a3a26"/></g>
+    <g id="tent"><rect x="-13" y="-10" width="26" height="20" fill="rgba(0,0,0,.25)" transform="translate(3 3)"/><rect x="-13" y="-10" width="26" height="20" fill="#eadcbd" stroke="#7a6446" stroke-width="1.5"/><path d="M-13 -10 L13 10 M13 -10 L-13 10" stroke="#b7a079" stroke-width="1.2"/></g>
+  </defs>
+</svg>
+
+<div id="app">
+  <div id="left">
+    <div id="stage">
+      <!-- empat bidang kamera bertumpuk, semuanya bergerak bersama (.cam). Dipisah supaya benda berdiri tidak saling memotong. -->
+      <div class="cam" id="ground"><!-- tanah & bangunan -->
+        <div class="layer" id="L-bg"></div>
+        <div class="layer" id="L-prop"></div>
+      </div>
+      <div class="cam"><!-- rebah di tanah: pasukan, kubur, jejak -->
+        <div class="layer" id="L-flat"></div>
+        <div class="layer" id="L-grp"></div>
+        <div class="layer" id="L-gfx"></div>
+        <div class="layer" id="L-gfx1"></div>
+      </div>
+      <div class="cam"><!-- berdiri: ikon pasukan, bendera, label, efek -->
+        <div class="layer" id="L-lbl"></div>
+        <div class="layer" id="L-obj"></div>
+        <div class="layer" id="L-fx"></div>
+      </div>
+      <div class="cam" id="world"><!-- paling atas: tokoh -->
+        <div class="layer" id="L-chr"></div>
+        <div class="layer" id="L-fx1"></div>
+        <div class="layer" id="L-tag"></div>
+      </div>
+      <div id="cuaca"></div>
+      <div id="clouds"></div>
+      <div id="vig"></div>
+      <div id="ui"></div>
+      <div id="card"><div class="hd"><span class="who"></span><span class="rf"></span></div><div class="ar" dir="rtl" lang="ar"></div><div class="tx"></div></div>
+      <div id="pohon"></div>
+      <div id="kompas" title="Semua peta: atas = utara"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path class="u" d="M30 5L37 30H23Z"/><path class="s" d="M30 55L37 30H23Z"/><text x="30" y="24">U</text><text x="30" y="43">S</text><text x="47" y="33.5">T</text><text x="13" y="33.5">B</text></svg></div>
+      <div id="big"><span></span></div>
+      <div id="chip"><i></i><span id="chipT"></span></div>
+      <div id="legend"></div>
+      <div id="cover">
+        <div class="ar"></div>
+        <h1></h1>
+        <div class="sub"></div>
+        <div class="go">Klik / tekan → untuk memulai</div>
+        <div class="note2">Rasulullah ﷺ dan para sahabat ditandai dengan papan nama, tanpa gambar wajah. Di semua peta, atas = utara.</div>
+      </div>
+      <div id="curtain"></div>
+      <div id="ctrl">
+        <button id="bPrev" title="Sebelumnya (←)">&#9664;</button>
+        <span id="count">0 / 0</span>
+        <button id="bNext" title="Berikutnya (→ / spasi)">&#9654;</button>
+        <button id="bPlay" title="Putar otomatis (P)">&#10074;&#10074;</button>
+      </div>
+    </div>
+    <div id="cap"><div id="prog"></div><div class="sec" id="capSec"></div><div class="tx" id="capTx"></div><div class="nx" id="capNx"></div></div>
+  </div>
+  <aside id="panel">
+    <div id="ph"><div class="t">Kisah Peperangan<span>المغازي</span></div><div class="s" id="phs"></div><label class="all"><input type="checkbox" id="cAll" checked>Semua baris <i>(yang tidak dicentang dilewati)</i></label></div>
+    <div id="list"></div>
+  </aside>
+</div>
+
+<!-- urutan penting: data dulu, lalu mesin -->
+<script src="data/daftar.js"></script>
+<script src="data/badr/kisah.js"></script>
+<script src="data/badr/tokoh.js"></script>
+<script src="data/badr/ayat.js"></script>
+<script src="data/badr/silsilah.js"></script>
+<script src="data/badr/naskah.js"></script>
+<script src="data/uhud/kisah.js"></script>
+<script src="data/uhud/tokoh.js"></script>
+<script src="data/uhud/ayat.js"></script>
+<script src="data/uhud/silsilah.js"></script>
+<script src="data/uhud/naskah.js"></script>
+<script src="data/khandaq/kisah.js"></script>
+<script src="data/khandaq/tokoh.js"></script>
+<script src="data/khandaq/ayat.js"></script>
+<script src="data/khandaq/silsilah.js"></script>
+<script src="data/khandaq/naskah.js"></script>
+<script src="data/khaibar/kisah.js"></script>
+<script src="data/khaibar/tokoh.js"></script>
+<script src="data/khaibar/ayat.js"></script>
+<script src="data/khaibar/silsilah.js"></script>
+<script src="data/khaibar/naskah.js"></script>
+<script src="data/mutah/kisah.js"></script>
+<script src="data/mutah/tokoh.js"></script>
+<script src="data/mutah/ayat.js"></script>
+<script src="data/mutah/silsilah.js"></script>
+<script src="data/mutah/naskah.js"></script>
+<script src="data/fathu-makkah/kisah.js"></script>
+<script src="data/fathu-makkah/tokoh.js"></script>
+<script src="data/fathu-makkah/ayat.js"></script>
+<script src="data/fathu-makkah/silsilah.js"></script>
+<script src="data/fathu-makkah/naskah.js"></script>
+<script src="data/hunain/kisah.js"></script>
+<script src="data/hunain/tokoh.js"></script>
+<script src="data/hunain/ayat.js"></script>
+<script src="data/hunain/silsilah.js"></script>
+<script src="data/hunain/naskah.js"></script>
+<script src="data/tabuk/kisah.js"></script>
+<script src="data/tabuk/tokoh.js"></script>
+<script src="data/tabuk/ayat.js"></script>
+<script src="data/tabuk/silsilah.js"></script>
+<script src="data/tabuk/naskah.js"></script>
+<script src="js/util.js"></script>
+<script src="js/cerita.js"></script>
+<script src="js/peta.js"></script>
+<script src="js/peta-hunain-tabuk.js"></script>
+<script src="js/penanda.js"></script>
+<script src="js/objek-hunain-tabuk.js"></script>
+<script src="js/mesin.js"></script>
+</body>
+</html>
