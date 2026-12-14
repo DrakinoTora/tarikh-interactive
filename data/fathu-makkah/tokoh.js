@@ -2,7 +2,7 @@
    pihak: n=Nabi ﷺ, m=muslim, w=muslimah, q=Quraisy, g=Bani Bakr, x=suku lain
    Yang masuk Islam di tengah kisah punya dua id: sebelum (…) dan sesudah (…2), agar warnanya berganti. */
 /* Tokoh tanpa nama / rombongan: hanya titik kecil tanpa papan nama (balon ucapan tetap menyebut siapa yang berbicara). */
-K('fathu-makkah').tanpaNama='shb shb2 qr qr2 bakr wanita anakbs putri pasukan istrihimas penyanyi penyanyi2 awak lelaki1 lelaki2 uzza pencuri kaum anshar jadzimah tawanan korban';
+K('fathu-makkah').tanpaNama='shb shb2 qr qr2 bakr wanita anakbs putri pasukan istrihimas penyanyi penyanyi2 awak lelaki1 lelaki2 uzza pencuri kaum anshar jadzimah tawanan korban utusan penyeru sadin';
 /* warna pasukan tambahan di legenda */
 K('fathu-makkah').legenda=[['g','Bani Bakr'],['x','Suku lain']];
 /* tulisan di papan nama setelah meninggal, bila bukan "syahid": per tokoh atau per pihak */
@@ -90,4 +90,12 @@ kaum|قومها|Kaumnya|m
 anshar|الأنصار|Anshar|m
 jadzimah|بنو جذيمة|Bani Jadzimah|x
 tawanan|أسير|Tawanan Ibnu 'Umar|x
+utusan|رسول|Utusan Nabi ﷺ|m
+penyeru|مناد|Penyeru Nabi ﷺ|m
+utsmanth1|عثمان بن طلحة|'Utsman bin Thalhah|q
+tamim|تميم|Tamim bin Asad|m
+ibnauf|ابن عوف|'Abdurrahman bin 'Auf|m
+amrash|عمرو|'Amr bin al-'Ash|m
+sadin|سادن|Penjaganya|x
+sadzaid|سعد بن زيد|Sa'd bin Zaid|m
 `;

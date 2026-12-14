@@ -86,4 +86,8 @@ pemuda|شاب|Pemuda|m
 badui|أعرابي|Seorang Badui|m
 munafik|رجل|Seseorang|h
 khawarij|رجل|Lelaki dengan ciri itu|x
+thufail|الطفيل|ath-Thufail bin 'Amr|m
+yazids|يزيد|Yazid bin Abi Sufyan|m
+muawiyah|معاوية|Mu'awiyah|m
+anas2|أنس|Anas bin Malik|m
 `;

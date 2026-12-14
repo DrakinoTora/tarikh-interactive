@@ -172,8 +172,8 @@ const list=$('#list');const items=[],heads=[],buku=[];
     let lastSec=null,gr=null;
     for(let i=k.a+1;i<=k.z;i++){const s=SL[i];
       if(s.sec!==lastSec){lastSec=s.sec;gr=div('gr');const h=div('sh',`<input type="checkbox" title="Centang / lepas semua baris bagian ini"><b>${s.sec.num}</b><span>${esc(s.sec.title)}</span>${s.sec.ref?`<em>${esc(s.sec.ref)}</em>`:''}<u class="cv"></u>`);h.title='Klik untuk menciutkan / membuka bagian ini';
-        const o={h,gr,key:k.key+'/'+s.sec.key,cb:h.firstChild,a:i,z:i+s.sec.items.length-1,mau:false};heads.push(o);b.heads.push(o);kg.append(h,gr)}
-      const it=div('it'+(s.item.lvl?' l1':'')+(s.item.note?' nt':''),`<input type="checkbox" title="Lepas centang = dilewati saat diputar"><span class="no">${s.no}</span>${fmt(s.item.text)}`);it.dataset.i=i;it.firstChild.dataset.c=i;gr.appendChild(it);items[i]=it}}
+        const o={h,gr,key:k.key+'/'+s.sec.key,cb:h.firstChild,a:i,z:i+s.sec.n-1,mau:false};heads.push(o);b.heads.push(o);kg.append(h,gr)}
+      const it=div('it'+(s.item.lvl?' l1':'')+(s.item.note?' nt':''),`<input type="checkbox" title="Lepas centang = dilewati saat diputar"><span class="no">${s.no}</span>${fmt(s.item.text)}${(s.item.ekor||[]).map(t=>`<small class="ek">${fmt(t)}</small>`).join('')}`);it.dataset.i=i;it.firstChild.dataset.c=i;gr.appendChild(it);items[i]=it}}
   list.appendChild(frag);
   list.addEventListener('click',e=>{const T=e.target;if(T.tagName==='INPUT')return;
     const kb=buku.find(b=>b.bc===T);if(kb){ciutBagian(kb);return}
@@ -187,7 +187,7 @@ const list=$('#list');const items=[],heads=[],buku=[];
 function segarCentang(){items.forEach((it,i)=>{if(!SL[i].sec)return;const on=!lewati.has(i);it.firstChild.checked=on;it.classList.toggle('off',!on)});
   [...heads,...buku].forEach(s=>{const n=sisa(s.a,s.z),t=s.z-s.a+(SL[s.a].sec?1:0);s.cb.checked=n===t;s.cb.indeterminate=n>0&&n<t;s.h.classList.toggle('off',!n)});
   const T=SL.length-buku.length,n=T-lewati.size,A=$('#cAll');A.checked=n===T;A.indeterminate=n>0&&n<T;
-  $('#phs').textContent=n===T?`${buku.length} kisah · ${T} baris · Ibnu Katsir, al-Bidayah wan Nihayah`:`${n} dari ${T} baris akan diputar, ${T-n} dilewati`}
+  $('#phs').textContent=n===T?`${buku.length} kisah · ${T} baris · al-Bidayah wan Nihayah, Zadul Ma'ad, as-Sirah ash-Shahihah`:`${n} dari ${T} baris akan diputar, ${T-n} dilewati`}
 function ubahCentang(){simpan();segarCentang();if(cur>=0)caption(cur)}
 segarCentang();
 /* ciut = keadaan sekarang, mau = pilihan pengguna. Yang sedang diputar dibuka sendiri saat dimasuki, lalu kembali ke pilihan pengguna setelah lewat;

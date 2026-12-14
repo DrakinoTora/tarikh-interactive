@@ -20,11 +20,14 @@ K('khandaq').naskah=String.raw`
 nabi! big:al-Ahzab_9–27
 big:Syawal_5_H
 big:5_H,_bukan_4_H
+~~ card:Sebab_perbedaannya=*
 #nabawi! cam:800,540,1.6 nabi@800,560 ibnumar@790,60>760,430 dekat:nabi,ibnumar@800,560 ibnumar! note:ibnumar=Uhud:_14_tahun,_ditolak._Khandaq:_15_tahun,_diizinkan.
+~~ ibnumar! note:ibnumar=Uhud:_awal_14_tahun._Khandaq:_akhir_15_tahun.
 
 == 2
 #peta! cam:700,560,1 G:yhd:y:org:9:3@740,230>800,560>655,850 yhd! fx1:dust@760,560
 #makkah! cam:800,680,1.6 sallam@800,960>640,780 huyay@800,970>720,820 kinanah@800,960>800,780 haudzah@800,970>880,820 abuammar@800,960>960,780
+-
 abusufyan@870,655 G:kab:q:org:36:12@800,650 kab*bicara yahudi@770,745 say:yahudi cam:800,690,1.6
 qr@790,635 say:qr
 say:yahudi
@@ -33,12 +36,17 @@ yahudi- qr- sallam- huyay- kinanah- haudzah- abuammar- abusufyan@800,640 kab- G:
 
 == 3
 #peta! cam:820,600,1.15 G:GT:g:org:16:8@985,470 GT*bicara G:yhd:y:org:9:3@620,870>800,720>940,520 yhd! lbl:Ghathafan@990,535
+~~ note@960,400=Janji_Yahudi:_separuh_hasil_kurma_Khaibar o:km:kurma@930,520 fx1:glow@930,520
 G:QA:q:inf:20:5@590,870>470,690>560,600 abusufyan@600,850>480,650>565,525 fx1:dust@520,720 cam:700,640,1.2
+~~ QA! tag:4.000_orang@560,650 G:SL:q:inf:6:3@600,790 tag:Bani_Sulaim_menyusul@600,835
 yhd- GT- lbl- cam:840,460,1.7 G:GF:g:inf:6:3@960,440>830,370 uyainah@990,430>890,370 G:GM:g:inf:6:3@970,480>850,455 haritsauf@1010,480>910,455 G:GA:g:inf:6:3@960,520>830,540 misar@1000,530>890,540 tag:Bani_Fazarah@830,405 tag:Bani_Murrah@850,490 tag:Asyja'@830,575
 
 == 4
 #lahan! cam:800,430,1 nabi@800,540 nabi! fx1:path@120,640>230,590>440,490>640,415>860,385>1100,405>1290,445>1520,530
 dekat:salman,nabi@800,545 salman! cam:800,500,1.5 note:salman=Usul:_menggali_parit fx1:path@440,490>640,415>860,385>1100,405>1290,445
+~~ cam:800,480,1 fx1:path@230,590>440,490>640,415>860,385>1100,405>1290,445 tag:Sisi_yang_terbuka@800,300
+~~ card:Ukuran_parit=*
+~~ big:6_hari
 #galian! cam:700,540,1.3 G:gl:m:org:30:15@560,530 gl*waver G:ak:m:org:10:5@820,620 nabi@700,520 nabi%beliung nabi! fx:gali@400,515>480,540>580,515>840,530>930,515
 G:mun:h:org:6:3@1010,560>1150,690 mun*sit G:mun2:h:org:3:3@960,560>1180,760>1420,980 mun! mun2! cam:860,600,1.25
 card
@@ -50,8 +58,10 @@ g1- g2- g3- g4- nofx cam:720,610,1.6 salman@700,530 salman%beliung G:muh:m:org:1
 G:ak:m:org:12:6@460,530>460,615 G:ak2:m:org:10:5@800,530>800,615 ak! ak2! fx1:dust@460,640 fx1:dust@800,640
 nofx ak- ak2- gl- o:pk:periuk@640,690 G:mk:m:org:22:34@640,690 mk*kumpul mk! cam:700,630,1.6 nabi@820,650
 say:nabi
+~~ say@640,640/Para_sahabat mk! fx1:shout@mk
 mk- pk- cuaca:- cam:640,560,1.5 G:gl:m:org:26:13@560,535 gl*waver fx:gali@430,515>540,545>680,515 bara@800,650 nabi@600,530>640,640 nabi! fx1:dust@nabi+0,10
 ibnrawahah@480,640 nabi! G:ak:m:org:10:5@760,615 note:nabi=Melantunkan_bait-bait_'Abdullah_bin_Rawahah
+~~ ammar@700,600 dekat:nabi,ammar@640,640 ammar! note:nabi=Ia_akan_dibunuh_kelompok_yang_membangkang
 
 == 6
 #galian! cam:680,560,1.5 nabi@950,660 G:gl:m:org:16:8@450,535 gl*waver fx:gali@390,515>500,545 o:batu:batu@690,530 shb@640,510>760,630>900,660 batu! note:shb=Ada_tanah_yang_sangat_keras
@@ -87,6 +97,7 @@ shb- o:km2:kurma@690,705 o:km3:kurma@792,708 o:km4:kurma@712,745 o:km5:kurma@775
 fx1:kilat@690,515 nabi!
 say:nabi salman!
 nabi%-beliung batu!
+~~ o:kc:kunci@nabi+50,-10 tag:Syam,_lalu_Persia,_lalu_Yaman@700,430
 #peta! cam:800,500,1 abuhurairah@700,440 say:abuhurairah fx1:path@650,420>600,240>562,85 fx1:path@690,490>800,760>850,1010 fx1:path@700,440>1000,330>1430,230 tag:Yaman_↓@850,1030 tag:Timur_→@1450,205
 #mimpi! cam:800,500,1 nabi@800,790 o:kc:kunci@800,400 fx1:sparkle@800,400 say:nabi
 
@@ -115,12 +126,15 @@ G:sy:y:org:4:4@900,470>650,610>430,700 sy! tag:Bani_Su'yah@430,745 cam:640,580,1
 
 == 12
 #khandaq! G:Q:q:inf:44:11@440,255 G:QC:q:cav:7:7@440,345 G:GH:g:inf:27:9@1130,265 G:GC:g:cav:4:4@1130,340 G:M:m:inf:23:8@800,470 nabi@800,540 cam:800,510,1.5 sadmuadz@610,545 sadubadah@705,545 ibnrawahah@895,545 khawwat@990,545 sadmuadz! sadubadah! ibnrawahah! khawwat!
+~~ sadmuadz- sadubadah- ibnrawahah- khawwat- zubair@850,545>1100,620>1330,860 zubair! fx1:path@860,550>1100,620>1320,850 cam:1050,690,1.2
+~~ sadmuadz- sadubadah- ibnrawahah- khawwat- dekat:nabi,zubair@800,540 say:nabi cam:800,500,1.8
 say:nabi
 #benteng! di:Benteng_Bani_Quraizhah cam:780,470,1.4 G:kz:y:org:20:10@790,300 kab@800,445 sadmuadz@200,560>650,530 sadubadah@180,600>720,570 ibnrawahah@150,540>590,570 khawwat@140,600>650,620 fx1:shout@kz
 qz@800,290 say:qz
 kata@720,520/Salah_satu_Sa'd sadmuadz! sadubadah!
 #khandaq ibnrawahah- khawwat- sadmuadz- sadubadah- utusan@1200,760>1010,560>870,545 cam:840,530,1.9 say:utusan='Adhal_dan_al-Qarah
 utusan- say:nabi fx1:glow@nabi cam:800,500,1.5 M!
+~~ G:r1:m:inf:4:4@1000,690 G:r2:m:inf:6:3@1200,720 tag:Regu_Salamah_bin_Aslam@1000,735 tag:Regu_Zaid_bin_Haritsah@1200,775 fx1:shout@r1 fx1:shout@r2 cam:1050,690,1.3
 
 == 13
 cam:800,440,1 M%ragu G:mun:h:inf:3:3@960,520 fx1:path@440,370>520,440 fx1:path@1130,370>1110,395 fx1:path@1370,920>1230,700>1080,560
@@ -128,6 +142,8 @@ muattib@900,550 say:muattib cam:860,500,1.7
 aus@970,560 say:aus
 card
 muattib- aus- mun- M%-ragu cam:800,400,1.15 big:±_20_malam fx1:arrows@470,350>740,470 fx1:arrows@1100,340>860,450 fx1:arrows@790,430>500,300 fx1:arrows@830,430>1090,290
+~~ big:24_malam,_atau_sebulan
+~~ fx1:shout@M say@800,470/Semboyan_kaum_muslimin cam:800,440,1.6
 
 == 14
 cam:900,440,1.5 shb@nabi>1000,300 dekat:uyainah,haritsauf@1110,345 uyainah! haritsauf!
@@ -139,6 +155,7 @@ say:nabi
 say:sadmuadz
 say:sadmuadz
 say:nabi nk- o:nk2:kosong@sadmuadz+-48,0 nk2!
+-
 
 == 15
 nk2- uyainah- haritsauf- sadmuadz- sadubadah- cam:600,400,1.5 nabi@800,540 amrwudd@440,340>590,365 amrwudd%kuda ikrimah@400,340>510,375 ikrimah%kuda hubairah@420,310>660,345 hubairah%kuda dhirar@430,290>420,395 dhirar%kuda M@870,470 fx1:dust@500,350
@@ -157,10 +174,12 @@ ali%shield fx1:hit@ali ali%wounded duel:ali,amrwudd@640,505
 fx1:hit@amrwudd dekat:ali,amrwudd@640,505 amrwudd~
 fx1:shout@ali fx1:shout@M nabi! ali! note@800,400=Takbir_terdengar cam:720,480,1.6
 ali%-sword ali%-shield pj@530,505 ikrimah@520,535>595,405>420,395 hubairah@725,560>615,400>640,340 dhirar@590,600>605,405>510,375 o:tb:spear@560,480 tb! fx1:dust@590,410 cam:590,420,1.5
+-
 
 == 16
 tb- ikrimah- hubairah- dhirar- pj- ali- amrwudd- qr@500,300>570,360 o:hr:harta@620,355 naufal@690,418 naufal~ qr! cam:680,430,1.6
 say:nabi
+-
 hr- note@690,350='Amr_bin_'Abdi_Wudd,_atau_Naufal_bin_'Abdillah?
 qr- naufal- naufal@560,320>690,412 naufal%kuda naufal~ fx1:dust@690,415 cam:670,400,1.8
 
@@ -171,6 +190,7 @@ say:ummusad
 say:aisyah
 #khandaq naufal- sadmuadz@1050,580>740,450 sadmuadz%armor sadmuadz%spear fx1:arrows@700,345>sadmuadz fx1:hit@sadmuadz sadmuadz%wounded cam:740,440,1.8
 hibban@700,340 hibban%bow hibban! fx1:arrows@hibban>sadmuadz
+~~ hibban!
 hibban- sadmuadz%-spear say:sadmuadz
 say:sadmuadz
 #nabawi! cam:800,540,1.6 o:kt:kemah@720,500 sadmuadz@720,545 sadmuadz%wounded nabi@1100,600>830,545 dekat:sadmuadz,nabi@760,550
@@ -216,10 +236,15 @@ say:nuaim
 cuaca:malam qz@860,490 say:qz
 #perkemahan! di:Perkemahan_musuh cuaca:malam $KEMAH cam:800,480,1.5 G:qs:q:org:12:5@690,560 qs*bicara G:gs:g:org:12:5@910,560 gs*bicara dekat:abusufyan,uyainah@800,490 kata:q@800,465/Quraisy_dan_Ghathafan
 #benteng! di:Benteng_Bani_Quraizhah cuaca:malam cam:800,450,1.6 G:kz:y:org:20:10@790,300 kab@760,460 qz@840,470 say:qz
+-
+~~ #khandaq nabi@800,540 say:nabi cam:800,500,1.7
 
 == 23
 #perkemahan! di:Perkemahan_musuh cuaca:malam,angin $KEMAH cam:800,480,1.2 G:qs:q:org:30:80@800,510 qs*kumpul
 cuaca:malam,angin $ROBOH qs*chaos fx1:dust@640,420 fx1:dust@1000,420 fx1:dust@820,650
+~~ #khandaq! cuaca:malam,angin cam:800,490,1.7 G:M:m:inf:23:8@800,440 nabi@800,540 say:nabi
+~~ cuaca:malam,angin $ROBOH qs*chaos qs%ragu fx1:nur@800,400 fx1:dust@820,650
+-
 cuaca:malam,angin fx1:nur@800,400 card
 
 == 24
@@ -237,19 +262,29 @@ cuaca:malam,angin hudzaifah%bow hudzaifah! note:hudzaifah=Teringat_pesan_Nabi_�
 #khandaq cuaca:malam,angin hd- nabi@800,530 nabi*sit hudzaifah@440,330>600,400>740,530 cam:780,500,1.9
 cuaca:malam,angin dekat:nabi,hudzaifah@800,530 o:kn:cloth@hudzaifah+0,16 fx1:zzz@hudzaifah
 cuaca:- kn- say:nabi
+-
 hudzaifah- cam:800,330,1 Q@440,255>120,-60>-220,-300 GH@1130,265>1500,200>1850,40 Q*flee GH*flee fx1:dust@300,120 fx1:dust@1350,220
 
 == 25
 #usai! cam:800,400,1 G:M:m:inf:23:8@800,470 nabi@800,540 card
 say:nabi cam:800,480,1.6
+~~ #peta! cam:660,640,1.2 nabi@660,440 fx1:path@655,470>560,590>450,600>565,835>598,862 fx1:path@605,870>680,895>735,905 fx1:path@655,430>610,300>560,150 tag:Makkah@560,930 tag:Tha'if@780,940 tag:Tabuk@500,200
 #peta! cam:620,670,1.3 fx1:path@655,470>560,590>450,600>565,835>598,862
 #usai say:nabi fx1:glow@nabi M!
 
 == 26
 #usai! cam:800,500,1.6 big:6_syuhada nabi@720,590 G:hdr:m:org:24:12@720,548 o:g1:grave@560,505 o:g2:grave@624,505 o:g3:grave@688,505 o:g4:grave@752,505 o:g5:grave@816,505 o:g6:grave@880,505
+~~ big:8_syahid
 hdr- nabi- sadmuadz@600,455 sadmuadz~ anasaus@720,455 anasaus~ absahl@840,455 absahl~ sadmuadz! cam:740,470,2 tag:Bani_'Abdil_Asyhal@720,540
 sadmuadz- anasaus- absahl- thufail@650,455 thufail~ tsalabah@790,455 tsalabah~ tag:Bani_Salimah@720,540
 thufail- tsalabah- kabzaid@720,455 fx1:arrows@620,330>kabzaid kabzaid~ tag:Bani_an-Najjar@720,540
 kabzaid- g1- g2- g3- g4- g5- g6- munabbih@560,300 munabbih~ naufal@690,330 naufal~ amrwudd@820,300 amrwudd~ cam:690,350,1.6
 munabbih- naufal- amrwudd- cam:1100,790,1.3 G:M:m:inf:10:5@820,470>1030,620>1050,760 nabi@810,540>1030,650>1000,810 nabi! fx1:path@1050,870>1210,920>1345,935
+== 27
+~~ #khandaq! cam:800,480,1.6 G:M:m:org:40:70@800,530 M*bicara dekat:nabi,salman@800,530 salman!
+~~ #galian! cam:700,560,1.5 G:gl:m:org:24:12@560,530 gl*waver nabi@720,520 nabi%beliung nabi! fx:gali@500,515>620,540 fx1:dust@nabi+0,10
+~~ #khandaq! cam:800,480,1.7 G:M:m:org:24:12@800,475 nabi@800,540 o:bj:bejana@890,540 fx1:water@890,525
+~~ #perkemahan! di:Perkemahan_musuh cuaca:malam $KEMAH cam:800,480,1.5 G:qs:q:org:20:60@800,500 qs*bicara dekat:abusufyan,nuaim@800,495 nuaim!
+~~ #perkemahan! di:Perkemahan_musuh cuaca:malam,angin $KEMAH cam:800,500,1.4 G:qs:q:org:26:60@800,510 qs*kumpul abusufyan@800,500 hudzaifah@920,585 hudzaifah!
+
 `;

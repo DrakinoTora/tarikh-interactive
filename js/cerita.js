@@ -16,7 +16,7 @@ function parseMD(md){
   for(const raw of md.split(/\r?\n/)){
     let m;
     if(!cur&&(m=raw.match(/^\*\*Rujukan:\*\*\s*(.+)$/))){ref=m[1];continue}
-    if(m=raw.match(/^##\s+(\d+)\.\s+(.+?)\s*(?:\((ج[^)]*)\))?\s*$/)){cur={key:m[1],num:m[1],title:m[2],ref:m[3]||'',items:[]};secs.push(cur);continue}
+    if(m=raw.match(/^##\s+(\d+)\.\s+(.+?)\s*(?:\(([^()]*[جص]\s*\d[^()]*)\))?\s*$/)){cur={key:m[1],num:m[1],title:m[2],ref:m[3]||'',items:[]};secs.push(cur);continue}
     if(/^\*\*(Catatan sumber|Teks Arab ayat)\*\*/.test(raw)){break /* catatan sumber tidak masuk slide */}
     if(!cur)continue;
     if(m=raw.match(/^(\s*)-\s+(.+)$/)){cur.items.push({lvl:m[1].length?1:0,text:m[2]});continue}
@@ -32,26 +32,32 @@ function parseDSL(src){
   return b;
 }
 
-const quotesOf=t=>{const q=[];t.replace(/"([^"]+)"/g,(_,a)=>q.push(a));return q};
+const quotesOf=t=>{const q=[];t.replace(/"([^"]+)"/g,(_,a)=>q.push(a.replace(/,$/,'')));return q};
 const ayatRef=t=>{const m=t.match(/\(([^()]*?:\s*\d+(?:\s*[–-]\s*\d+)?)\)/);if(m)return m[1];/* surat utuh tanpa nomor ayat, mis. (an-Nashr) */return Object.keys((KIS&&KIS.ayat)||{}).find(k=>!/\d/.test(k)&&t.includes('('+k+')'))||''};
-const SUMBER=/\s*\((?:HR|ص|riwayat|lihat bagian|Ibnu Ishaq|Musa bin 'Uqbah|jalur yang sama|tambahan riwayat|al-Baihaqi|Ibnu Hisyam|asalnya di)[^)]*\)/g;
-const plain=t=>t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(/\s*→\s*ص\s*[\d–\-,\s]+$/,'').replace(SUMBER,'').trim();
+/* keterangan sumber dalam kurung: tetap tampil di panel, tidak ikut ke slide */
+const SUMBER=/\s*\((?:(?:HR|ص|ج|riwayat|lihat bagian|Ibnu Ishaq|Musa bin 'Uqbah|jalur yang sama|tambahan riwayat|al-Baihaqi|Ibnu Hisyam|asalnya di|al-Bukhari|Muslim|Malik;|Ahmad,|Abu Dawud|Abdurrazzaq|al-Hakim|al-Bazzar|an-Nasa'i|at-Tirmidzi|ad-Darimi|Ibnu Sa'd|Ibnu Jarir|al-Waqidi|an-Nawawi|catatan pentahqiq|mursal|sanadnya|shahih dengan|hadits puasanya|tanggalnya dari|dari Zaid bin Tsabit|kisahnya di bagian)[^)]*|al-Bara'|'Umar, dalam riwayat Muslim)\)/g;
+/* rujukan di ujung butir: "→ ص 12" atau "→ Zad ج 3 ص 45; al-'Umari ج 2 ص 6" */
+const SANAD=/\s+Sanadnya [^.]*\./g;
+const RUJUK=/\s*→\s*([^→]*ص[^→]*)$/;
+const plain=t=>t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(RUJUK,'').replace(SUMBER,'').replace(SANAD,'').trim();
 /* tanpa rujukan halaman, untuk narasi di slide */
-const fmtS=t=>fmt(t.replace(/\s*→\s*ص\s*[\d–\-,\s]+$/,'').replace(SUMBER,''));
+const fmtS=t=>fmt(t.replace(RUJUK,'').replace(SUMBER,'').replace(SANAD,''));
 function fmt(t){
   let s=esc(t);
   s=s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
-  s=s.replace(/\s*→\s*(ص\s*[\d–\-,\s]+)$/,(_,p)=>` <span class="pg">${p.trim()}</span>`);
+  s=s.replace(RUJUK,(_,p)=>/^ص/.test(p)?` <span class="pg">${p.trim()}</span>`:p.split(/;\s*/).map(q=>` <span class="pg"><bdi>${q.trim().replace(/ ([جص])/,'</bdi> <bdi>$1')}</bdi></span>`).join(''));
   return s;
 }
 
-/* slides: semua kisah berurutan dalam satu daftar. k.a = indeks pembuka kisah, k.z = baris terakhirnya */
+/* slides: semua kisah berurutan dalam satu daftar. k.a = indeks pembuka kisah, k.z = baris terakhirnya.
+   Baris naskah "-" = butir yang hanya keterangan sumber: tidak menjadi slide, ditempel di bawah butir sebelumnya di panel (item.ekor). s.n = jumlah slide bagian itu */
 const SL=[];
 for(const k of window.KISAH){k.MD=parseMD(k.md);k.DSL=parseDSL(k.naskah);k.a=SL.length;
   SL.push({k,no:0,sec:null,item:{text:`Kisah ${k.judul}, baris per kejadian.`},dsl:(k.DSL.intro||['.'])[0]});
   for(const s of k.MD.secs){const d=k.DSL[s.key]||[];
     if(d.length!==s.items.length)console.warn(`${k.key} bagian ${s.key}: ${s.items.length} butir, naskah ${d.length} baris`);
-    s.items.forEach((it,i)=>SL.push({k,no:SL.length-k.a,sec:s,item:it,dsl:d[i]||'.'}))}
+    s.n=0;let depan=null;
+    s.items.forEach((it,i)=>{if(d[i]==='-'&&depan){(depan.ekor=depan.ekor||[]).push(it.text);return}depan=it;s.n++;SL.push({k,no:SL.length-k.a,sec:s,item:it,dsl:d[i]||'.'})})}
   k.z=SL.length-1}
 
 /* ================= state machine ================= */
@@ -68,7 +74,7 @@ function apply(st,line,slide){
   const toks=[];line.split(/\s+/).forEach(t=>{const mk=t.startsWith('$')&&(MK[t.slice(1)]||MACROS[t.slice(1)]);if(mk)toks.push(...mk.split(/\s+/));else if(t)toks.push(t)});
   for(const t of toks){
     let m;
-    if(t==='.')continue;
+    if(t==='.'||t==='~~')continue;
     if(m=t.match(/^#(\w+)(!?)$/)){
       if(st.scene)st.saved[st.scene]={ents:st.ents,fx:st.fx,labels:st.labels,cam:st.cam};
       const sv=!m[2]&&st.saved[m[1]];
@@ -192,12 +198,13 @@ function layout(st,i,hist){
 }
 /* titik kontak: prajurit muslim dengan prajurit Quraisy terdekat */
 function tempurPts(M,Q,sc){const o=[];for(let i=0;i<Math.min(6,M.n);i++){const a=slotOf(M,i,sc);let b=null,d=1e9;for(let k=0;k<Q.n;k++){const s=slotOf(Q,k,sc),q=Math.hypot(s[0]-a[0],s[1]-a[1]);if(q<d){d=q;b=s}}if(b)o.push([Math.round(M.x+(a[0]+b[0])/2),Math.round(M.y+(a[1]+b[1])/2)])}return o}
-/* keadaan tiap slide dihitung sekali per kisah, saat kisah itu pertama dibuka */
+/* keadaan tiap slide dihitung sekali per kisah, saat kisah itu pertama dibuka.
+   Baris yang diawali ~~ adalah sisipan: ia mulai dari keadaan slide sebelumnya, tetapi perubahannya tidak dibawa ke slide berikutnya */
 const STATES=[];
 function siapkan(k){if(k.siap===TATA)return;k.siap=TATA;const c=CH;CH=k.CH;MK=k.makro||{};
-  const hist={};let st={scene:null,cam:{x:800,y:500,z:1},ents:{},fx:[],labels:[],saved:{},di:'',cuaca:''};
-  for(let i=k.a;i<=k.z;i++){const {eph,...rest}=st;const n=structuredClone(rest);n.eph=blankEph();apply(n,SL[i].dsl,k.key+'-'+SL[i].no);
+  let hist={},u=0;let st={scene:null,cam:{x:800,y:500,z:1},ents:{},fx:[],labels:[],saved:{},di:'',cuaca:''};
+  for(let i=k.a;i<=k.z;i++){const {eph,...rest}=st,sisip=/^~~(\s|$)/.test(SL[i].dsl),h=sisip?{...hist}:hist;u++;const n=structuredClone(rest);n.eph=blankEph();apply(n,SL[i].dsl,k.key+'-'+SL[i].no);
     const lama=n.kam;delete n.kam;if(HP){n.teks=SL[i].item.text;for(const id in n.ents){delete n.ents[id].px;delete n.ents[id].py}
-      n.kam=kameraHP(n,null);layout(n,i,hist);n.kam=kameraHP(n,lama)}
-    layout(n,i,hist);STATES[i]=n;st=n}
+      n.kam=kameraHP(n,null);layout(n,u,h);n.kam=kameraHP(n,lama)}
+    layout(n,u,h);STATES[i]=n;if(sisip)u--;else st=n}
   CH=c}

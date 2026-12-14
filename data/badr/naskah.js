@@ -38,6 +38,7 @@ silsilah:hadhrami amrh!
 makhramah@470,60 amrash@590,100 makhramah! amrash! cam:540,130,2.2
 kf! tag:1.000_unta@520,160
 #nabawi! cam:800,540,1.4 nabi@800,540 G:para:m:org:90:70@800,540 para*bicara say:nabi
+~~ say:nabi
 G:para:m:org:45:9@800,560>790,330 para*line G:diam:m:org:40:10@800,690
 #hijaz makhramah- amrash- cam:600,230,2 abusufyan@555,30>580,220 kf@520,90>560,170 abusufyan!
 orang@640,260>600,250 fx1:shout@abusufyan note:abusufyan=Mendapat_kabar:_Muhammad_mengerahkan_sahabatnya_menghadang_kafilah
@@ -58,6 +59,7 @@ abbas! note:abbas=Hanya_menyangkal,_tidak_membalas
 kab- abujahl- cuaca:malam abbas@560,560 G:wn:x:org:14:60@560,560 wn*bicara cam:560,560,1.8
 wn- cuaca:- abbas@560,560>760,440 abujahl@810,420 abujahl@810,420>1000,330 cam:800,450,1.5
 abujahl! fx1:shout@850,170 cam:850,330,1.3
+-
 
 == 4
 abbas- abujahl- cam:830,250,1.6 dhamdham@860,-120>850,200 dhamdham!
@@ -91,6 +93,7 @@ say:iblis
 iblis@1010,690 QA%-ragu QA*line QA@800,760>790,1000 QC@800,850>800,1080 abujahl@700,640>740,920 utbah@800,640>810,920 umayyah@900,640>890,920 fx1:dust@800,900 cam:800,820,1.1
 card
 #hijaz! cam:900,700,1.4 G:QA:q:inf:15:5@930,870>810,720 G:QC:q:cav:4:4@930,890>835,780 fx1:dust@860,780 QA! QC!
+~~ QA! tag:1.000_orang@820,655
 #lembah! di:Perjalanan_Quraisy cam:800,520,1.1 G:QA:q:inf:30:5@820,1000>810,360 G:QC:q:cav:6:3@820,1100>810,560 G:WN:q:howdah:5:5@820,1150>810,690 fx:drum@WN WN!
 QC! tag:60_kuda@930,560
 nofx QA@700,400 QC@700,560 WN@700,690 abujahl@900,470 abujahl! fx1:fire@960,520 tag:9_atau_10_unta_sehari@930,570
@@ -112,6 +115,8 @@ say:nabi
 unta! note:nabi=Potonglah_lonceng_di_leher_unta-unta
 lubabah- #madinah! cam:800,640,1.6 kab@760,690 kab! note:kab=Tidak_ada_yang_dicela,_karena_beliau_keluar_hanya_untuk_mencegat_kafilah
 dekat:bara,ibnumar@800,690 bara! ibnumar! kab-
+~~ #madinah! cam:800,590,1.9 dekat:hudzaifah,nabi,yaman@800,590 hudzaifah! yaman! say:nabi
+~~ #madinah! cam:880,640,1 G:kz:m:org:40:12@760,500 G:au:m:org:18:9@1080,820 tag:Khazraj@760,580 tag:Aus@1080,875 au!
 #lembah cam:800,540,1.8 dekat:umairaw,nabi@800,570 ali@690,640 umairaw! fx1:tears@umairaw
 
 == 8
@@ -120,6 +125,8 @@ dekat:bara,ibnumar@800,690 bara! ibnumar! kab-
 say:badui
 salamah@750,510 salamah! note:salamah=Menjawabnya_dengan_ucapan_yang_kasar
 say:nabi
+~~ #lembah! di:Perjalanan_ke_Badr cam:800,470,1.7 G:M:m:inf:10:5@800,330 nabi@800,450 musy@1000,640>880,510 say:nabi
+~~ #lembah! di:Perjalanan_ke_Badr cam:800,470,1.7 G:M:m:inf:10:5@800,330 nabi@800,450 musy@880,510 fx1:glow@musy note:musy=Akhirnya_beriman,_lalu_diizinkan_ikut
 #hijaz cam:770,240,2.4 M@815,235>745,272 nabi@800,195>752,215 fx1:path@820,203>745,236
 basbas@735,255>665,325 adi@745,262>690,335 basbas! adi!
 basbas- adi- M@745,272>735,318 nabi@752,215>712,268 nabi!
@@ -144,6 +151,7 @@ say:nabi
 #hijaz! cam:640,400,1.5 G:kf:q:cargo:4:4@520,90>545,240 G:QA:q:inf:6:3@790,640>715,500 tag:kafilah@545,285 tag:pasukan_Quraisy@715,555 G:M:m:inf:4:4@712,288
 card kf!
 card
+~~ card:Ibnul_Qayyim=*
 
 == 10
 #lembah! di:Dekat_Badr cam:800,480,1.7 nabi@790,160>780,450 abubakr@820,150>840,460 nabi!
@@ -199,6 +207,7 @@ G:M:m:org:60:12@800,290 M*sit cam:800,300,1.8
 fx1:zzz@M nabi@930,300 nabi! o:pohon:pohon@930,262 fx1:tears@nabi
 say:nabi
 cuaca:malam big:Malam_Jumat,_17_Ramadhan_2_H
+~~ cuaca:senja nabi@930,300>800,350 M@800,270 M*line nabi! say:nabi cam:800,290,1.7
 
 == 14
 pohon- cuaca:malam G:M:m:inf:10:5@800,290>760,280 M*line o:s1:sumur@760,330 o:s2:sumur@655,392 o:s3:sumur@965,350 o:s4:sumur@870,462 nabi@790,235 cam:800,330,1.6
@@ -209,6 +218,7 @@ say:hubab
 say:nabi
 M@760,280>775,415 dekat:nabi,hubab@800,370 o:s1:timbun@760,330 o:s2:timbun@655,392 o:s3:timbun@965,350 o:telaga:telaga@930,478 cam:820,400,1.5
 hubab- cuaca:- nabi@800,355 telaga! fx1:water@telaga Q!
+-
 
 == 15
 sadmuadz@860,350 dekat:nabi,sadmuadz@790,350 say:sadmuadz cam:780,350,1.7
@@ -234,6 +244,8 @@ Q#12 card
 Q#12 M#5 fx1:glow@M fx1:glow@Q cam:800,540,1.2
 card
 ibnmasud@655,430 shb@705,434 Q#30 M#10 say:ibnmasud:1 say:shb:2 cam:780,500,1.6
+~~ card
+~~ M! fx1:glow@M cam:780,470,1.5
 
 == 17
 ibnmasud- shb- M@800,455 umairwahb@900,620 umairwahb%kuda umairwahb! cam:820,540,1.3
@@ -268,6 +280,7 @@ sawad- nabi@800,410 say:nabi cam:800,520,1.4
 say:nabi M! Q!
 say@800,450/Para_sahabat fx1:shout@M
 nabi@800,410>670,320>590,262 dekat:nabi,abubakr@590,262 cam:720,400,1.4
+~~ M! Q*waver cam:800,540,1.1 fx1:dust@800,700
 
 == 19
 M! Q! cam:760,460,1.1
@@ -301,6 +314,7 @@ duel:hamzah,syaibah@640,545 syaibah~
 duel:ali,walid@960,545 walid~
 duel:ubaidah,utbah@800,560 ubaidah%wounded utbah%wounded fx1:hit@800,560
 hamzah@740,530 ali@880,530 fx1:clash@utbah utbah~ ubaidah@800,470 ubaidah!
+~~ #badr! cam:800,520,1.7 duel:hamzah,utbah@630,545 duel:ali,syaibah@970,545 duel:ubaidah,walid@800,560 tag:Riwayat_lain@800,430
 card hamzah! ali! ubaidah!
 utbah- syaibah- walid- hamzah@780,420 ali@880,420 nabi@690,390 dekat:nabi,ubaidah@680,390 ubaidah! cam:700,390,2
 say:ubaidah
@@ -317,6 +331,7 @@ say:nabi
 
 == 23
 #badr mihja- haritsah- nabi@800,405 nabi! cam:800,480,1.6
+~~ say:nabi
 say:nabi
 Q@800,655>800,630 say:nabi
 dekat:humam,nabi@800,405 say:humam:1 say:nabi:2
@@ -336,6 +351,8 @@ card
 abujahl@860,720 nabi@800,490 say:nabi fx1:dustthrow@nabi>800,640 fx1:stones@nabi>800,640 cam:800,560,1.6
 Q*waver fx1:dust@760,640 fx1:dust@860,640
 card
+~~ card:Ibnul_Qayyim=*
+-
 M@800,540 Q@800,540 QC*serbu QC@1060,600 $BF nabi@800,420 fx1:shout@nabi say:nabi cam:800,540,1.3
 fx1:dust@900,650 fx1:clash@900,600
 nabi@800,480 nabi! ali@720,500 fx1:clash@800,520
@@ -344,6 +361,8 @@ fx1:shout@950,650 Q!
 == 25
 card cam:800,520,1.2 nabi@800,410 fx1:nur@800,470
 o:ang1:angel=Jibril@560,420 o:ang2:angel=Mika'il@1050,420 fx1:nur@800,470
+~~ card:Perbedaan_pendapat=*
+~~ card:Ibnul_Qayyim=*
 ang2- say:nabi ang1!
 ang1- musy@900,545 shb@820,530 shb! fx1:shout@950,420 note@950,400=Maju,_Haizum! cam:900,470,1.8
 musy~ fx1:nur@900,545
@@ -362,6 +381,7 @@ dekat:musy,iblis@900,690 iblis!
 iblis@1040,740 say:musy
 card:Iblis iblis@1040,740>1160,820
 iblis@1160,820>1330,1150 fx1:dust@1230,900 cam:950,740,1.1
+~~ card:Ibnul_Qayyim=*
 iblis- musy- abujahl@850,680 say:abujahl cam:820,610,1.5
 say:abujahl fx1:shout@abujahl
 
@@ -429,6 +449,7 @@ say:abujahl
 abujahl~ ibnmasud@930,570>860,420 cam:860,480,1.6
 dekat:nabi,ibnmasud@810,400 say:nabi
 nabi@810,400>890,570 dekat:nabi,abujahl@920,590 ibnmasud@820,540 say:nabi
+~~ say:nabi
 dekat:nabi,ibnmasud@850,540 ibnmasud%sword ibnmasud!
 
 == 32
@@ -469,6 +490,7 @@ shb- aqil- naufalh- abbas- cam:960,480,1.5 o:qalib:sumur=Sumur_tua@1040,520 G:an
 qalib! big:24_orang
 ang@1120,600 o:kubur:grave@1160,620 kubur! cam:1060,560,1.6
 ang- big:3_hari_di_Badr kubur- cam:860,470,1.3
+~~ nabi@850,620 nabi! o:gs1:grave@600,570 o:gs2:grave@670,570 o:gs3:grave@740,570 o:gs4:grave@600,630 o:gs5:grave@670,630 o:gs6:grave@740,630 cam:730,590,1.7
 nabi@970,550 umar@905,555 G:para:m:org:18:9@900,420 nabi! cam:980,480,1.9
 say:nabi
 say:umar
@@ -502,6 +524,8 @@ say:umar
 o:pohon:pohon@910,590 nabi! note:nabi=Diperlihatkan_kepadaku_azab_mereka,_lebih_dekat_daripada_pohon_ini
 card
 pohon- o:gh:harta@930,590 card
+~~ card:Hukum_tawanan=*
+~~ say:nabi
 
 == 38
 #badr lima- nabi@800,390 G:M:m:inf:10:10@735,470 M! cam:800,470,1.3 big:314
@@ -522,6 +546,7 @@ card
 ubadah@800,470 say:ubadah
 cuaca:- ga1- ga2- ga3- a1- a2- a3- ubadah- gh@780,430 nabi%sword nabi! tag:Dzul_Fiqar@700,300 cam:740,400,1.8
 nabi%-sword fx1:coins@gh>640,480 fx1:coins@gh>900,480 fx1:coins@gh>780,540 gh!
+~~ card
 
 == 40
 #hijaz! cam:740,230,2 G:M:m:inf:5:5@650,335>712,288 nabi@650,320>712,255 G:tw:q:org:8:4@640,350>670,345 G:gh:q:cargo:2:2@640,370>640,385
@@ -548,6 +573,7 @@ nabi@800,400 ashim@730,530 ashim%sword dekat:ashim,uqbah@790,530 uqbah~
 #makkah! cam:800,430,1.9 nabi@800,395 uqbah@800,330 uqbah! G:kab:q:org:10:5@860,350 fathimah@720,350>760,390
 #makkah! cam:600,560,1.7 qutailah@600,580 qutailah! fx1:tears@qutailah
 #madinah! cam:800,560,1.5 nabi@350,620>800,610 G:para:m:org:20:10@800,670 para!
+~~ G:isl:m:org:34:74@800,610 isl*kumpul para- isl! ibnubay@1010,680 ibnubay! note:ibnubay=Masuk_Islam_secara_lahir_saja
 
 == 42
 #nabawi! cam:800,560,1.5 nabi@800,470 G:para:m:org:30:10@800,400 G:tw:q:org:30:10@800,640 tw! say:nabi
@@ -619,12 +645,14 @@ say:nabi
 say:abbas
 anshar@760,620 note:anshar=Meminta_izin_membebaskan_tebusan_al-'Abbas say:nabi
 anshar- abbas%-tali aqil@950,620 naufalh@1010,600 fx1:coins@abbas>nabi tag:100_uqiyah_emas@900,680
+~~ abbas! aqil! tag:80_uqiyah@860,700
 abbas- aqil- naufalh- card
 G:tw:q:org:20:10@820,650 tw! tag:tebusan:_400_sampai_4.000_dirham@820,700
 abuazzah@800,600 abuazzah! note:abuazzah=Janjinya:_tidak_membantu_siapa_pun_melawan_Nabi_ﷺ tw#12
 tw- abuazzah@900,620
 abuazzah~ abuazzah!
 abuazzah- G:gr:q:org:4:4@800,470 G:an:m:org:20:10@800,570 gr! an!
+-
 
 == 47
 #makkah! cam:800,450,1.9 dekat:umairwahb,shafwan@800,420 umairwahb! shafwan!
@@ -647,6 +675,7 @@ wahb@930,640 wahb! shb@740,650 say:nabi
 #makkah! cam:800,450,1.7 shafwan@800,420 G:kab:q:org:26:60@800,420 kab*bicara say:shafwan
 shafwan! kab- note:shafwan=Bersumpah_tidak_akan_berbicara_dengannya_selamanya
 umairm@860,-120>850,200 umairm! G:isl:m:org:14:50@850,200 isl*bicara cam:840,300,1.5
+-
 
 == 48
 #hijaz! cam:930,820,2 zaid@960,130>945,560>900,830 anshar@930,120>925,560>880,815 tag:Bathn_Ya'jaj@890,865 zaid!
@@ -674,4 +703,5 @@ say:nabi
 umar%-sword fx1:tears@umar say:umar
 budak@860,470 hathib- say:budak:1 say:nabi:2
 #badr! cam:800,480,1 G:M:m:inf:10:10@800,455 nabi@800,395 fx1:nur@800,420 card
+~~ #nabawi! cam:800,560,1.6 umar@800,540 G:bd:m:org:26:64@800,540 bd*kumpul o:hr:harta@800,650 say:umar fx1:coins@hr>680,500 fx1:coins@hr>920,500
 `;

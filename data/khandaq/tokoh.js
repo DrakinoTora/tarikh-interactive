@@ -61,4 +61,5 @@ qz|بنو قريظة|Bani Quraizhah|y
 pengintai|يهودي|Seorang Yahudi|y
 muattib|معتب|Mu'attib bin Qusyair|h
 aus|أوس|Aus bin Qaizhi|h
+ammar|عمار|'Ammar bin Yasir|m
 `;

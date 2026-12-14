@@ -308,6 +308,8 @@ input[type=checkbox]{accent-color:#1d5c45;margin:0;width:14px;height:14px;cursor
 .it.past{color:#8b7d64}
 .it.on{background:#1d5c45;color:#fff;border-left-color:#c9962b}
 .it.on .no{color:#cfe3d8}
+.ek{display:block;margin-top:4px;font-size:.86em;line-height:1.4;opacity:.78}
+.pg bdi{unicode-bidi:isolate}
 .it.on .pg{background:rgba(255,255,255,.18);color:#e8f1ea}
 .it.nt{font-style:italic}
 /* tampilan HP: css/hp.css */
@@ -402,3 +404,6 @@ input[type=checkbox]{accent-color:#1d5c45;margin:0;width:14px;height:14px;cursor
 
 /* objek Dzatur Riqa' & Bani Quraizhah (js/riqa-quraizhah.js) */
 .mo-perban .sc{transform:scale(calc(var(--ts)*0.62))}.mo-tambal .sc{transform:scale(calc(var(--ts)*0.8))}.mo-sarang .sc{transform:scale(calc(var(--ts)*0.55))}.mo-tongkat .sc{transform:scale(calc(var(--ts)*0.55))}.mo-sapu .sc{transform:scale(calc(var(--ts)*0.6))}.mo-sutra .sc{transform:scale(calc(var(--ts)*0.6))}.mo-bantal .sc{transform:scale(calc(var(--ts)*0.5))}.mo-perak .sc{transform:scale(calc(var(--ts)*0.5))}
+
+/* objek Hudaibiyah (js/hudaibiyah.js) */
+.mo-surat .sc{transform:scale(calc(var(--ts)*0.6))}.mo-panah1 .sc{transform:scale(calc(var(--ts)*0.6))}.mo-rantai .sc{transform:scale(calc(var(--ts)*0.45))}.mo-anting .sc{transform:scale(calc(var(--ts)*0.5))}

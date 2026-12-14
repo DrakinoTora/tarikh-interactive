@@ -42,4 +42,5 @@ aus|الأوس|Orang-orang Aus|m
 ghanm|بنو غنم|Bani Ghanm|m
 istriabl|امرأة|Istri Abu Lubabah|w
 mnf|منافقون|Orang-orang munafik|h
+ibnubay|ابن أبي|'Abdullah bin Ubay|h
 `;

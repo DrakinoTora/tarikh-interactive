@@ -1,6 +1,6 @@
 # Kisah Peperangan (المغازي): peta animasi interaktif
 
-Halaman web yang menceritakan sepuluh peperangan Nabi ﷺ di atas peta semi-3D, baris demi baris seperti slide. Setiap klik memajukan satu kejadian: pasukan bergerak, tokoh berdialog, dan narasinya tampil di bawah peta.
+Halaman web yang menceritakan kisah Nabi ﷺ di atas peta semi-3D. Setiap klik memajukan satu kejadian (interaktif).
 
 Tidak perlu instalasi. Cukup buka `index.html` di browser.
 
@@ -37,24 +37,12 @@ Panel di kanan memuat semua baris, tersusun menurut kisah, bagian, lalu baris.
 
 Pilihan centang dan ciut tersimpan di browser yang sama.
 
-Di layar sempit (lebar 980 px ke bawah) panel pindah ke bawah peta. Layar komputer lebih nyaman untuk menonton.
-
 ### Membuka baris tertentu
 
 Tambahkan `#<kisah>-<nomor baris>` di akhir alamat, misalnya `index.html#uhud-89`. Alamat di browser berubah mengikuti baris yang sedang tampil, jadi bisa langsung disalin. Angka 0 membuka sampul kisah.
 
-### Membaca peta
-
-- Di semua peta, **atas = utara**.
-- **Cakram dengan papan nama** adalah seorang tokoh. Cakram berbingkai emas adalah Rasulullah ﷺ.
-- **Bingkai bergambar** adalah pasukan: infanteri, kavaleri, atau pemanah. **Titik-titik** adalah orang yang bukan pasukan.
-- **Hijau** untuk muslimin dan **merah** untuk Quraisy. Warna pihak lain tertulis di legenda.
-- Bagan keluarga muncul di pojok kiri atas bila hubungan kerabat perlu dijelaskan.
-
 <a id="clone"></a>
 ## Clone atau unduh
-
-Ganti `USERNAME` dan `NAMA-REPO` sesuai alamat repositori.
 
 ```bash
 git clone https://github.com/DrakinoTora/tarikh-interactive.git

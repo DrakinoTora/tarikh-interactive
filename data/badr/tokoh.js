@@ -145,4 +145,7 @@ juruseru|منادي|Juru seru mereka|q
 orang|رجل|Seseorang|q
 putra|ابن|Putranya|q
 putra2|ابن|Putranya|q
+hudzaifah|حذيفة|Hudzaifah|m
+yaman|اليمان|al-Yaman, ayahnya|m
+ibnubay|ابن أبي|'Abdullah bin Ubay|h
 `;

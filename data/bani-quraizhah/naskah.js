@@ -18,7 +18,9 @@ K('bani-quraizhah').naskah=String.raw`
 #quraizhah! cam:840,430,1.1 nabi@430,215 $KOTA kab@1110,600 kz! kab! nabi! fx1:path@470,200>620,300>880,525>1080,600 tag:Terikat_perjanjian@760,400
 #khandaq! cam:860,560,1 G:Q:q:inf:30:10@440,255 G:GH:g:inf:20:10@1130,265 G:M:m:inf:16:8@800,470 nabi@800,540 G:kz:y:org:14:7@1390,890 kz! o:jj:sobek@1290,860 jj!
 #benteng! di:Benteng_Bani_Quraizhah cam:800,460,1.7 dekat:huyay,kab@800,500 huyay! note:huyay=Janji:_kalau_mereka_gagal,_aku_masuk_ke_bentengmu
+-
 #benteng! di:Benteng_Bani_Quraizhah cam:800,470,1.4 G:kz:y:org:18:9@790,300 huyay@1300,900>1000,700>800,470 huyay! fx1:path@1050,740>860,600>805,500
+~~ big:5_H
 
 == 2
 #madinah! cam:800,400,1.3 nabi@800,0>800,440 G:M:m:org:40:10@800,-60>800,320 nabi! o:sj:senjata@950,430 sj! fx1:dust@800,180
@@ -28,9 +30,12 @@ say:nabi fx1:path@930,500>1010,600>1080,700
 aisyah@660,620 aisyah! o:tr:tirai@720,600 fx1:dust@920,460
 #quraizhah! cam:860,440,1.1 nabi@430,215 o:jb:angel=Jibril@560,250>980,480 say@980,480/Jibril $KOTA kz*waver fx1:dust@1160,600 fx1:dust@1260,640 tag:Waktu_Zhuhur@480,330
 jb- kz- cam:680,330,1.8 anas@800,250 nabi@430,215>620,320 say:anas fx1:dust@720,370 fx1:dust@780,430 fx1:dust@850,480
+~~ jb- nabi@620,320 G:mh:m:inf:8:4@560,270 G:an:m:inf:8:4@660,245 nabi! mh! an! tag:Muhajirin_dan_Anshar@600,200 fx1:nur@850,480 fx1:dust@850,480
 
 == 3
 #nabawi! cam:800,560,1.6 nabi@800,560 G:sh:m:org:40:80@800,560 sh*kumpul say:nabi fx1:shout@nabi
+~~ card:Riwayat_Muslim=*
+~~ G:z1:m:org:14:7@610,660 G:z2:m:org:14:7@990,660 sh- tag:Belum_Zhuhur:_pesannya_Zhuhur@610,720 tag:Sudah_Zhuhur:_pesannya_'Ashar@990,720
 #nabawi! cam:800,560,1.9 dekat:nabi,ibnumaktum@800,560 ibnumaktum! note:ibnumaktum=Penjaga_Madinah
 #quraizhah! cam:760,420,1.4 G:A:m:inf:9:3@480,210>620,310>790,470 G:B:m:inf:9:3@430,200>560,260>660,360 A! B! tag:Waktu_'Ashar@700,260
 shb@820,500 say:shb A!
@@ -38,6 +43,7 @@ G:B:m:org:18:6@650,370 shb2@650,425 say:shb2 B! A@790,470>860,510
 B- shb- shb2- cuaca:senja G:A:m:org:18:6@860,510>980,600 A! cam:940,560,1.6 tag:Setelah_matahari_terbenam@980,520
 #quraizhah! cam:900,580,1.7 nabi@900,600 G:A:m:org:14:7@760,600 G:B:m:org:14:7@1040,600 nabi! tag:Shalat_di_jalan@760,545 tag:Shalat_setelah_tiba@1040,545
 card:Ibnu_Katsir=*
+~~ A! card:Ibnul_Qayyim=*
 
 == 4
 #quraizhah! cam:640,350,1.9 G:bg:m:org:12:6@700,350 nabi@470,200>580,350 nabi! bg!
@@ -47,12 +53,14 @@ say:nabi fx1:glow@790,420
 
 == 5
 #quraizhah! cam:880,480,1.3 nabi@640,350 ali@660,360>780,450>1000,580 ali%flagm ali! $KOTA fx1:path@690,390>780,460>960,555
+~~ G:M:m:inf:30:10@760,370 M! tag:3.000_orang@760,290 tag:36_kuda@760,450
 #benteng! di:Benteng_Bani_Quraizhah cam:800,430,1.5 G:kz:y:org:18:9@790,300 ali@640,540 ali%flagm kz! fx1:shout@720,300 fx1:shout@880,300
 #quraizhah ali@1000,580>830,480 dekat:ali,nabi@780,470 cam:800,480,1.8 say:ali
 say:nabi
 #benteng di:Benteng_Bani_Quraizhah nabi@800,540 ali@700,570 G:M:m:inf:16:8@800,700 say:nabi cam:800,460,1.5
 #quraizhah! cam:940,620,1.6 nabi@850,600 o:sm:sumur@930,640 o:k1:kemah@750,610 o:k2:kemah@730,700 $KOTA G:M:m:inf:12:6@960,740 sm! nabi!
 cam:1060,600,1.2 M- G:M:m:inf:30:10@1190,590 M*kepung kz! tag:25_malam@1190,460 tag:atau_belasan_malam@1190,835
+~~ kz! big:25_malam
 kz%ragu kz*waver kz! cam:1140,600,1.5
 
 == 6
@@ -95,6 +103,7 @@ kz@1080,620 G:as:m:org:12:6@970,800 aus@970,790 say:aus nabi! cam:940,620,1.8
 say:nabi:1 say:aus:2
 say:nabi
 qz@1070,610 qz! note:qz=Kami_meminta_keputusan_Sa'd tag:Riwayat_lain@1080,540
+~~ aus! note:aus=Dahulu_bersekutu_dengan_Bani_Quraizhah
 #nabawi! cam:740,500,1.8 $KEMAHSAD sadmuadz@700,540 sadmuadz%wounded rufaidah@800,540 sadmuadz! rufaidah!
 
 == 10
@@ -111,15 +120,20 @@ say:sadmuadz:1 say:nabi:2
 say:sadmuadz
 say:nabi fx1:glow@sadmuadz
 say:nabi
+~~ sadmuadz! note:sadmuadz=Berlepas_diri_dari_persekutuan_lamanya aus!
+~~ ibnubay@860,690 ibnubay! say:sadmuadz
 
 == 12
 #rumah! di:Rumah_putri_al-Harits cam:800,530,1.6 G:kz:y:org:40:10@800,540 kz! G:jg:m:inf:4:4@800,760
 #pasar! cam:800,490,1.4 nabi@800,680 fx:gali@640,385>860,385>730,475>930,475>680,565>880,565 G:gl:m:org:14:7@800,620 nabi!
 nofx gl- G:k1:y:org:6:6@1180,760>1000,690 G:jg:m:inf:4:4@1000,750 k1! nabi@700,690
 k1- jg- tag:600_atau_700@800,390 tag:atau_800–900@800,480 tag:atau_400@800,570
+~~ big:400_/_600–700
 athiyyah@900,680 G:ank:y:org:8:4@960,720 say:athiyyah cam:840,600,1.7
 #rumah di:Rumah_putri_al-Harits kab@800,480 qz@640,560 jg- say:qz cam:800,540,1.8
 say:kab
+~~ #khandaq! cam:1000,600,1.1 G:Q:q:inf:30:10@440,255 G:GH:g:inf:20:10@1130,265 G:M:m:inf:16:8@800,470 nabi@800,540 G:kz:y:org:14:7@1390,890 kz! o:jj:sobek@1290,860 jj! note@1250,740=Berkhianat_saat_Madinah_terjepit
+-
 
 == 13
 #pasar! cam:800,600,1.6 nabi@700,680 G:sh:m:org:16:8@640,760 huyay@1180,760>900,690 huyay%tali huyay! o:bj:sobek@900,750
@@ -151,6 +165,7 @@ aisyah@640,490 wanitaq@960,510 say:aisyah:1 say:wanitaq:2 say:wanitaq:4 cam:800,
 
 == 17
 #benteng! di:Benteng_Bani_Quraizhah cam:800,560,1.5 nabi@800,530 o:h1:harta@640,640 o:h2:senjata@760,650 o:h3:harta@880,640 o:h4:harta=Seperlima@1060,600 G:M:m:org:30:15@780,780 nabi!
+~~ di:Benteng card:Ibnu_'Umar=*
 h1- h2- h3- h4- M- nabi- cam:800,560,1.8 G:c1:m:cav:1:1@660,560 G:i1:m:inf:1:1@960,560 o:b1:harta@600,640 o:b2:harta@665,640 o:b3:harta@730,640 o:b4:harta@960,640 tag:3_bagian@665,690 tag:1_bagian@960,690
 #benteng! di:Benteng_Bani_Quraizhah cam:800,620,1.5 G:c1:m:cav:36:12@800,640 c1! tag:36_kuda@800,540
 #najd! cam:860,500,1.2 sadzaid@430,580>650,545>900,465>1150,400 G:tw:y:org:8:4@420,620>650,590>890,515>1140,455 sadzaid! fx1:path@430,585>650,550>900,470>1130,405
@@ -162,6 +177,7 @@ kz- G:M:m:org:20:10@1190,580 card
 raihanah- raihanah2@880,510 raihanah2! nabi! fx1:glow@raihanah2
 raihanah2! note:nabi=Menawarkan_merdeka_dan_menikah note:raihanah2=Memilih_tetap_sebagai_budak
 dekat:nabi,raihanah2@800,510 raihanah2!
+-
 
 == 19
 #benteng! di:Saat_pengepungan cam:800,480,1.7 khallad@800,530 khallad~ khallad! o:gl:gilingan@860,500
@@ -188,4 +204,10 @@ bi- sh- o:kb:grave@960,600 G:sh:m:org:34:60@960,600 sh*kumpul nabi@870,590 nabi!
 say:nabi
 say:nabi
 #nabawi! cam:800,560,1.8 nabi@720,540 o:st:sutra@860,570 G:sh:m:org:26:86@800,570 sh*kumpul say:nabi st!
+== 22
+~~ #quraizhah! cam:860,460,1 nabi@430,215 card:Tiga_pengusiran=*
+~~ #quraizhah! cam:1100,570,1.5 $KOTA kz! o:jj:sobek@1000,600 jj! card:Pelanggaran_perjanjian=*
+~~ #quraizhah! cuaca:malam cam:1000,570,1.5 $KOTA amrsuda@1150,600>950,640>800,700 amrsuda! note:amrsuda=Menolak_ikut_berkhianat,_ia_selamat
+~~ #quraizhah! cam:900,580,1.7 nabi@900,600 G:A:m:org:14:7@760,600 G:B:m:org:14:7@1040,600 nabi! tag:Shalat_di_jalan@760,545 tag:Shalat_setelah_tiba@1040,545
+
 `;

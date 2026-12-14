@@ -47,4 +47,7 @@ rumi3|رومي|Seorang Romawi|r
 lelaki|رجل|Seorang lelaki|m
 pencukur|الحلاق|Tukang cukur|m
 miskin|مساكين|Orang-orang miskin|m
+haritsumair|الحارث|al-Harits bin 'Umair|m
+syurahbil|شرحبيل|Syurahbil bin 'Amr|g
+yala|يعلى|Ya'la bin Munyah|m
 `;

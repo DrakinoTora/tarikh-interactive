@@ -60,4 +60,5 @@ qr|قريش|Quraisy|q
 budak|غلام|Budak al-'Abbas|m
 gadis|جارية|Gadis Bani Ghifar|w
 tawanan|سبي|Tawanan lain|y
+absahl|ابن سهل|'Abdullah bin Sahl|m
 `;

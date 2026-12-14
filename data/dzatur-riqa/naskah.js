@@ -17,10 +17,13 @@ K('dzatur-riqa').naskah=String.raw`
 #nabawi! cam:800,540,1.8 abudzar@700,560 utsman@900,560 abudzar! utsman! tag:atau@800,562
 #madinah! cam:1120,560,1.5 nabi@1200,560 G:M:m:inf:16:8@1020,560 M! tag:400_orang@1020,480 tag:atau_700@1020,655
 #najd! cam:900,490,1.4 nabi@720,525>790,505>900,470>1010,450 G:M:m:inf:8:4@690,575>790,545>900,520>985,520 nabi! fx1:dust@930,520
+~~ big:2_hari
+~~ #lembah! di:Menuju_Nakhl cam:800,520,1.8 G:un:m:cargo:1:1@820,480 G:en:m:org:6:6@800,560 un! en! tag:6_orang,_satu_unta@800,610
 
 == 2
 #riqa! cam:800,560,2.2 o:pb:perban@730,560 o:tm:tambal@880,580 pb! tm!
 #riqa! cam:800,570,1.7 abumusa@800,520 G:M:m:org:24:12@800,610 o:pb:perban@660,540 o:pb2:perban@940,540 abumusa! M! pb! pb2!
+~~ abumusa! say:abumusa pb! pb2!
 #riqa! cam:800,560,1.6 o:t1:tambal@640,560 o:t2:tambal@730,580 o:ph:pohon=Dzatur_Riqa'@960,560 t1! t2! ph! tag:atau@845,570
 #riqa! cam:830,170,1.2 tag:merah@470,235 tag:hitam@592,240 tag:putih@725,240
 
@@ -32,6 +35,11 @@ K('dzatur-riqa').naskah=String.raw`
 #riqa! cam:800,540,1.6 nabi@700,690 G:M:m:org:24:12@700,600 abuhurairah@960,560 say:abuhurairah
 abuhurairah- ibnumar@960,560 ibnumar! note:ibnumar=Pertama_kali_ikut_perang:_Khandaq
 card:Ibnu_Katsir=*
+~~ card:Ibnul_Qayyim=*
+~~ #khandaq! cuaca:senja cam:800,470,1.5 G:Q:q:inf:30:10@440,255 G:M:m:inf:18:9@800,460 nabi@800,540 nabi! note:nabi='Ashar_tertunda_sampai_matahari_terbenam
+~~ #jalanfath! cam:860,700,1.6 G:M:m:org:14:7@830,790 nabi@830,735 nabi! tag:'Usfan:_shalat_khauf_pertama@850,850
+-
+~~ abuhurairah@960,560 abumusa@600,470 ibnumar- abuhurairah! abumusa! card:Al-'Umari=*
 
 == 4
 #riqa! cam:820,520,1.1 nabi@200,620>520,640 G:M:m:inf:16:8@140,570>520,550 G:GH:g:inf:24:12@1700,480>1200,520 GH! nabi! fx1:dust@420,600 fx1:dust@1330,540
@@ -41,6 +49,7 @@ M- G:A:m:org:12:6@600,590 G:B:m:inf:8:2@790,560 nabi@600,680 nabi! cam:800,570,1
 A! nabi! tag:2_rakaat@600,525
 G:A:m:inf:8:2@600,590>790,560 G:B:m:org:12:6@790,560>600,590 B! nabi! tag:2_rakaat@600,525
 A! B! nabi! tag:4_rakaat@600,755 tag:2_rakaat@600,525 tag:2_rakaat@790,475
+-
 
 == 5
 #samur! cam:800,520,1.3 nabi@1250,290>1000,420>800,560 G:sh:m:org:36:12@1300,230>1050,400>800,500 nabi! fx1:dust@1000,420
@@ -64,6 +73,7 @@ say:nabi
 say:ghaurats
 nabi%-sword ghaurats@930,540 nabi@800,490 ghaurats! cam:840,500,1.8
 s1- s2- s3- s4- s5- s6- G:sh:m:org:36:84@800,500 sh*kumpul dekat:nabi,ghaurats@800,500 nabi! ph- o:ph:pohon@800,395 cam:800,490,1.6
+-
 #lembah di:Perkampungan_Ghathafan_dan_Muharib gtf- kg@800,500 ghaurats@800,900>800,500 say:ghaurats cam:800,500,1.7
 #samur card cam:800,500,1.4
 #benteng! di:Benteng_Bani_an-Nadhir cam:800,450,1.5 amrjihasy@800,300 amrjihasy! nabi@700,450 G:sh:m:org:5:5@640,540 tag:Riwayat_lain@960,480
@@ -86,6 +96,7 @@ suami@940,120>1010,-200 suami! fx1:dust@960,60 cam:860,220,1.4
 suami- say:ammar cam:800,360,2
 say:abbad
 say:abbad fx1:glow@abbad
+-
 
 == 7
 #samur! cam:800,520,1.8 nabi@700,500 G:sh:m:org:16:8@800,620 teman@1080,440>850,510 o:sr:sarang@teman+0,36 teman! sr!
@@ -116,4 +127,5 @@ dekat:nabi,jabir@960,560 say:nabi un! cam:980,570,1.8
 nabi@1060,520 dekat:bilal,jabir@930,580 o:pr:perak@930,650 bilal! jabir! pr!
 bilal- jabir@930,580 pr@900,660 un@1010,660 jabir! un! pr!
 #rumah! di:Rumah_Jabir cam:800,530,1.8 jabir@800,500 o:ht:harta@800,600 say:jabir
+~~ #lembah! di:Perjalanan_pulang cam:800,490,1.8 jabir@780,470 G:un:m:cargo:1:1@860,500 jabir! note:jabir=Segera_menikah_untuk_mengurus_saudari-saudarinya
 `;

@@ -118,4 +118,8 @@ mirba|مربع|Mirba' bin Qaizhi|h
 yahudi|يهود|Kaum Yahudi|y
 mabad|معبد|Ma'bad al-Khuza'i|x
 qais|عبد القيس|Rombongan 'Abdul Qais|x
+ummusalith|أم سليط|Ummu Salith|w
+khaitsamahs|خيثمة|Khaitsamah|m
+sadkh|سعد بن خيثمة|Sa'd bin Khaitsamah|m
+mubasysyir|مبشر|Mubasysyir bin 'Abdil Mundzir|m
 `;

@@ -71,4 +71,6 @@ sepupu|رجل|Seseorang dari kaumnya|m
 tsaqafi|ثقيف|Penduduk Tha'if|g
 sahabat|صحابي|Seorang sahabat|m
 pengantar|رجل|Seseorang|m
+abuaqil|أبو عقيل|Abu 'Aqil|m
+mukhasysyin|مخشن|Mukhasysyin bin Humayyir|m
 `;
