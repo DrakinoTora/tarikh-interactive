@@ -22,6 +22,7 @@ Internet hanya dipakai untuk memuat font dari Google Fonts. Tanpa internet halam
 | Mundur | `←`, `Backspace`, `PageUp` | Tombol ◀ |
 | Putar otomatis / berhenti | `P` | Tombol ▶▶ |
 | Layar penuh | `F` | |
+| Sembunyikan / tampilkan panel daftar kisah | `M` | Tombol garis tiga di kanan atas |
 | Awal / akhir kisah ini | `Home` / `End` | |
 
 Putar otomatis menyesuaikan jeda dengan panjang narasi, sekitar 4 sampai 12 detik per baris. Maju atau mundur secara manual akan menghentikannya.

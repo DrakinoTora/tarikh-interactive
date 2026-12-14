@@ -313,7 +313,19 @@ input[type=checkbox]{accent-color:#1d5c45;margin:0;width:14px;height:14px;cursor
 .it.on .pg{background:rgba(255,255,255,.18);color:#e8f1ea}
 .it.nt{font-style:italic}
 /* tampilan HP: css/hp.css */
-#menu,#bInfo{display:none}
+#bInfo{display:none}
+/* garis tiga di PC: menyembunyikan panel kanan (#app.penuh), peta memenuhi layar. Syarat media = kebalikan MQHP di js/hp.js */
+@media (min-width:980.02px) and (min-height:500.02px){
+  #menu{all:unset;box-sizing:border-box;position:fixed;z-index:30;right:14px;top:14px;width:42px;height:42px;border-radius:11px;display:grid;align-content:center;justify-items:center;gap:5px;background:#1d5c45;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
+  #menu i{width:20px;height:2.4px;border-radius:2px;background:#f5eddc}
+  #menu:hover{background:#26755a}#menu:focus-visible{outline:2px solid #f2cf6a}
+  #ph{padding-right:68px}
+  .penuh{grid-template-columns:minmax(0,1fr)!important}
+  .penuh #panel{display:none}
+  .penuh #menu{background:rgba(27,24,20,.8)}.penuh #menu:hover{background:#1d5c45}
+  .penuh #kompas{right:70px;top:7px}
+  .penuh #cap{height:132px}
+}
 
 /* ======== semi 3D ======== */
 .cam{transform-style:preserve-3d}

@@ -361,7 +361,7 @@ s1@1150,230>1010,820 s2@1230,700>1030,900 s3@1080,420>960,810 s4@560,30>650,400>
 #nabawi! cam:800,560,1.8 dekat:umar,ibnabbas@800,560 umar! ibnabbas! G:sh:m:org:24:90@800,560 sh*kumpul
 #fath! cam:760,480,1.2 nabi@760,470 G:M:m:org:60:20@760,370 card
 == 36
-~~ #jalanfath! cam:850,650,1.1 nabi@930,90 G:s1:x:org:8:4@1150,230>990,140 G:s2:x:org:8:4@1230,700>1010,170 G:s3:x:org:8:4@560,30>880,90 nabi!
+~~ #jalanfath! cam:900,420,1.1 nabi@930,90 G:s1:x:org:8:4@1150,230>990,140 G:s2:x:org:8:4@1230,700>1010,170 G:s3:x:org:8:4@560,30>880,90 nabi!
 ~~ card:Hukum_perjanjian=*
 ~~ card:Hukum_perjanjian=*
 ~~ #nabawi! cam:800,560,1.8 dekat:abusufyan,nabi@800,560 abusufyan! note:abusufyan=Utusan_musuh_tidak_dibunuh

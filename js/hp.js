@@ -47,14 +47,21 @@ function kameraHP(st,lama){
 /* ================= tombol, panel, geser ================= */
 function pasangHP(){
   const ctrl=$('#ctrl'),cap=$('#cap'),menu=$('#menu'),app=$('#app');
-  const letak=()=>{document.body.classList.toggle('hp',HP);const p=HP?cap:$('#stage');if(ctrl.parentNode!==p)p.appendChild(ctrl);if(!HP)tutup()};
+  const letak=()=>{document.body.classList.toggle('hp',HP);const p=HP?cap:$('#stage');if(ctrl.parentNode!==p)p.appendChild(ctrl);if(!HP)tutup();tanda()};
   /* panel: dibuka dan ditutup dengan garis tiga (atau tombol "kembali" HP); memilih baris tidak menutupnya */
   let riwayat=false;const buka=()=>app.classList.contains('buka');
-  const setel=on=>{app.classList.toggle('buka',on);menu.setAttribute('aria-expanded',on);menu.title=on?'Tutup daftar':'Buka daftar baris'};
+  const setel=on=>{app.classList.toggle('buka',on);tanda()};
   function tutup(){if(!buka())return;setel(false);if(riwayat){riwayat=false;history.back()}}
-  menu.onclick=e=>{e.stopPropagation();if(buka()){tutup();return}
+  /* PC: garis tiga menyembunyikan panel supaya peta memenuhi layar; pilihannya diingat browser */
+  const keBaris=()=>{if(lastOn){list.style.scrollBehavior='auto';list.scrollTop=lastOn.offsetTop-list.clientHeight*.38}};
+  const penuh=on=>{app.classList.toggle('penuh',on);tanda();if(!on)keBaris()};
+  function tanda(){const on=HP?buka():!app.classList.contains('penuh');menu.setAttribute('aria-expanded',on);menu.title=HP?(on?'Tutup daftar':'Buka daftar baris'):(on?'Sembunyikan daftar (M)':'Tampilkan daftar (M)')}
+  try{if(localStorage.getItem('kisah-penuh')==='1')app.classList.add('penuh')}catch(_){}
+  menu.onclick=e=>{e.stopPropagation();menu.blur();
+    if(!HP){const on=!app.classList.contains('penuh');penuh(on);try{localStorage.setItem('kisah-penuh',on?'1':'0')}catch(_){}return}
+    if(buka()){tutup();return}
     setel(true);try{history.pushState({panel:1},'');riwayat=true}catch(_){}
-    if(lastOn){list.style.scrollBehavior='auto';list.scrollTop=lastOn.offsetTop-list.clientHeight*.38}};
+    keBaris()};
   addEventListener('popstate',()=>{riwayat=false;setel(false);if(cur>=0)try{history.replaceState(null,'','#'+SL[cur].k.key+'-'+SL[cur].no)}catch(_){}});
   /* legenda di balik tombol i */
   $('#bInfo').onclick=e=>{e.stopPropagation();$('#legend').classList.toggle('on')};

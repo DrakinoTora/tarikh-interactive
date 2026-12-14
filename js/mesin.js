@@ -40,7 +40,10 @@ function renderEnts(st,{instant,from,baru}){
 
 /* camera — dunia dimiringkan (rotateX) dengan perspektif; titik fokus kamera selalu di tengah layar */
 const stage=$('#stage'),world=$('#world'),CAMS=[...document.querySelectorAll('.cam')];let TS=1,KS=1,camNow=null;
-function camXf(c){const W=stage.clientWidth,H=stage.clientHeight;const s=c.s||Math.max(W/1600,H/1000)*zoomOf(curScene,c.z);
+/* panel disembunyikan (#app.penuh): skala tetap memakai lebar seolah panel ada, supaya yang di atas dan bawah tidak terpotong; petanya saja yang lebih lebar */
+function skalaPC(W,H,Z){const s=Math.max(W/1600,H/1000);if(HP||!$('#app').classList.contains('penuh'))return s*Z;
+  return Math.max(Math.max((W-410)/1600,H/1000)*Z,W/1600*Math.min(1,Z))}
+function camXf(c){const W=stage.clientWidth,H=stage.clientHeight;const s=c.s||skalaPC(W,H,zoomOf(curScene,c.z));
   const th=TILT*Math.PI/180,cos=Math.cos(th),sin=Math.sin(th),P=Math.max(W,H)*1.6;
   const hx=W/2/s;let cx=1600<=2*hx?800:Math.min(1600-hx+120,Math.max(hx-120,c.x));
   const down=H/2/(s*cos*1.12),up=H/2/(s*cos*.88);let cy=Math.min(1000+70-down,Math.max(-560+up,c.y));
@@ -231,6 +234,7 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')e.target.b
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();stopPlay();prev()}
   else if(e.key==='Home'){stopPlay();go(KIS.a)}else if(e.key==='End'){stopPlay();go(KIS.z)}
   else if(e.key==='p'||e.key==='P')togglePlay();
+  else if((e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey)$('#menu').click();
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
 let rz,lastWH='';new ResizeObserver(()=>{const wh=stage.clientWidth+'x'+stage.clientHeight;if(wh===lastWH)return;lastWH=wh;if(cur<0)return;const t0=TATA;ukurHP();if(TATA!==t0){tataHP();clearTimeout(rz);rz=setTimeout(()=>{siapkan(KIS);go(cur,{force:true});setTimeout(()=>window.KISAH.forEach(siapkan),900)},160);return}
   setCam(STATES[cur].kam||STATES[cur].cam,true);clearTimeout(rz);rz=setTimeout(()=>{if(!ui.children.length)return;ui.innerHTML='';STATES[cur].eph.say.forEach(s=>showBubble(STATES[cur],s,SL[cur]))},150)}).observe(stage);
