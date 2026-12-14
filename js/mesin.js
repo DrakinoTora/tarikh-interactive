@@ -40,7 +40,7 @@ function renderEnts(st,{instant,from,baru}){
 
 /* camera — dunia dimiringkan (rotateX) dengan perspektif; titik fokus kamera selalu di tengah layar */
 const stage=$('#stage'),world=$('#world'),CAMS=[...document.querySelectorAll('.cam')];let TS=1,KS=1,camNow=null;
-function camXf(c){const W=stage.clientWidth,H=stage.clientHeight;const s=Math.max(W/1600,H/1000)*zoomOf(curScene,c.z);
+function camXf(c){const W=stage.clientWidth,H=stage.clientHeight;const s=c.s||Math.max(W/1600,H/1000)*zoomOf(curScene,c.z);
   const th=TILT*Math.PI/180,cos=Math.cos(th),sin=Math.sin(th),P=Math.max(W,H)*1.6;
   const hx=W/2/s;let cx=1600<=2*hx?800:Math.min(1600-hx+120,Math.max(hx-120,c.x));
   const down=H/2/(s*cos*1.12),up=H/2/(s*cos*.88);let cy=Math.min(1000+70-down,Math.max(-560+up,c.y));
@@ -49,10 +49,10 @@ function camXf(c){const W=stage.clientWidth,H=stage.clientHeight;const s=Math.ma
   const proj=(x,y,z=0)=>{const dx=(x-cx)*s,dy=(y-cy)*s,dz=z*s;const Y=dy*cos-dz*sin,Z=dy*sin+dz*cos,f=P/(P-Z);return {x:W/2+dx*f,y:H/2+Y*f,f}};
   return {s,cx,cy,P,proj}}
 /* --ts: kebalikan zoom, supaya papan nama berukuran tetap di layar */
-function setCam(c,instant){const k=camXf(c);KS=Math.min(1.35,Math.max(.9,stage.clientHeight/728));TS=KS/k.s;stage.style.setProperty('--ts',TS.toFixed(4));CAMS.forEach(c=>c.classList.toggle('anim',!instant));stage.style.perspective=f1(k.P)+'px';
+function setCam(c,instant){const k=camXf(c);KS=HP?KSHP:Math.min(1.35,Math.max(.9,stage.clientHeight/728));TS=KS/k.s;stage.style.setProperty('--ts',TS.toFixed(4));CAMS.forEach(c=>c.classList.toggle('anim',!instant));stage.style.perspective=f1(k.P)+'px';
   const tf=`translate(${f1(stage.clientWidth/2)}px,${f1(stage.clientHeight/2)}px) rotateX(${TILT}deg) scale3d(${k.s.toFixed(4)},${k.s.toFixed(4)},${k.s.toFixed(4)}) translate(${f1(-k.cx)}px,${f1(-k.cy)}px)`;
   CAMS.forEach(c=>c.style.transform=tf);
-  const ch=!camNow||camNow.x!==c.x||camNow.y!==c.y||camNow.z!==c.z;camNow={...c};return ch}
+  const ch=!camNow||camNow.x!==c.x||camNow.y!==c.y||camNow.z!==c.z||camNow.s!==c.s;camNow={...c};return ch}
 
 /* ephemeral layer: bubbles, cards, tags, fx1, highlights */
 const ui=$('#ui'),card=$('#card'),big=$('#big'),cover=$('#cover'),pohon=$('#pohon');
@@ -68,20 +68,22 @@ function showBubble(st,s,slide){
   const b=div('bub'+(ch||s.side?' s-'+(ch?ch.side:s.side):'')+(s.shout?' shout':'')+(s.note?' catat':''),`${who&&!s.note?`<span class="who">${esc(who)}</span>`:''}${esc(text)}`);
   [...ui.children].forEach(x=>{if(x._s===s)x.remove()});b._s=s;
   ui.appendChild(b);
-  const a=anchorOf(st,s);const k=camXf(st.cam);const W=stage.clientWidth,H=stage.clientHeight;
+  const a=anchorOf(st,s);const k=camXf(st.kam||st.cam);const W=stage.clientWidth,H=stage.clientHeight;
   const pr=a?k.proj(a[0],a[1]):null;
   let ax=pr?pr.x:W/2,ay=pr?pr.y:H*.3;const small=s.pos||(ch&&ch.anon),E=s.id&&st.ents[s.id];const r=small?7:(E&&(E.lt||E.duo)?33:19)*KS;
   const bw=b.offsetWidth,bh=b.offsetHeight;let below=false;let top=ay-r-12-bh;
-  if(top<8){below=true;top=ay+(small?19:(E&&E.lt?19:35)*KS+12)}
-  if(top+bh>H-8)top=Math.max(8,H-8-bh);
+  const BA=!HP?8:Math.max(46,...[pohon,card].filter(x=>x.classList.contains('on')).map(x=>x.offsetTop+x.offsetHeight*(x===pohon?+pohon.style.zoom||1:1)+8)),BB=HP?BAWAH()-6:8;
+  if(top<BA){below=true;top=ay+(small?19:(E&&E.lt?19:35)*KS+12)}
+  if(top+bh>H-BB)top=Math.max(BA,H-BB-bh);
   let left=Math.min(Math.max(8,ax-bw/2),W-8-bw);
   /* dua pembicara berdekatan: balon kedua ditaruh di bawah tokohnya, atau digeser ke samping, supaya tidak menutupi yang pertama */
   const lain=[...ui.querySelectorAll('.bub')].filter(x=>x!==b).map(x=>[x.offsetLeft,x.offsetTop,x.offsetLeft+x.offsetWidth,x.offsetTop+x.offsetHeight]);
   const kena=(l,t)=>lain.some(o=>l<o[2]+6&&l+bw>o[0]-6&&t<o[3]+6&&t+bh>o[1]-6);
   if(lain.length&&kena(left,top)){const bawah=ay+(small?19:(E&&E.lt&&E.duo.v?19:35)*KS+12),C=[];
     if(!below)C.push([left,bawah,true]);lain.forEach(o=>C.push([o[2]+8,top,below],[o[0]-8-bw,top,below]));
-    const c=C.find(([l,t])=>l>=8&&l+bw<=W-8&&t>=8&&t+bh<=H-50&&!kena(l,t));if(c){left=c[0];top=c[1];below=c[2]}}
-  if(pohon.classList.contains('on')){const z=pohon.getBoundingClientRect(),o=stage.getBoundingClientRect(),pr=z.right-o.left+10;if(top<z.bottom-o.top+10&&left<pr)left=Math.min(pr,W-8-bw)}
+    const c=C.find(([l,t])=>l>=8&&l+bw<=W-8&&t>=BA&&t+bh<=H-(HP?BB:50)&&!kena(l,t));if(c){left=c[0];top=c[1];below=c[2]}}
+  if(HP){const c=balonHP(st,s,k,ax,ay,bw,bh,small?9:E&&E.lt?33*KS:(E&&E.k==='c'?20:14)*KS+(E&&E.duo&&E.k==='c'?12:0),BA,BB,lain);left=c.l;top=c.t;below=c.below}
+  if(!HP&&pohon.classList.contains('on')){const z=pohon.getBoundingClientRect(),o=stage.getBoundingClientRect(),pr=z.right-o.left+10;if(top<z.bottom-o.top+10&&left<pr)left=Math.min(pr,W-8-bw)}
   b.style.left=left+'px';b.style.top=top+'px';b.classList.toggle('below',below);
   b.style.setProperty('--tx',Math.min(Math.max(16,ax-left),bw-16)+'px')}
 function showEph(st,slide,delay){
@@ -110,7 +112,7 @@ function showPohon(key){let d=KIS.silsilah[key];if(!d){console.warn('silsilah?',
   const boxes=d.n.map((n,i)=>{const q=n[6]||(dead.includes(n[0])?'syahid':''),p=N[n[0]];
     return `<div class="nd s-${n[3]}${q?' mati':''}" style="left:${p.x-W/2}px;top:${p.y}px;width:${W}px;height:${H}px;animation-delay:${(i*.12).toFixed(2)}s"><b>${esc(n[1])}</b>${n[2]?`<small>${esc(n[2])}</small>`:''}${q?`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 8L94 92M94 8L6 92"/></svg><em>${q==='badr'?'tewas di Badr':q}</em>`:''}</div>`}).join('');
   const sp=(d.s||[]).map(([a,b,t])=>`<i style="left:${(N[a].x+N[b].x)/2}px;top:${N[a].y+H/2}px">${esc(t)}</i>`).join('');
-  pohon.innerHTML=`<div class="jd">${esc(d.t)}</div><div class="bd" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}">${s}</svg>${boxes}${sp}</div>`;pohon.classList.add('on')}
+  pohon.innerHTML=`<div class="jd">${esc(d.t)}</div><div class="bd" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}">${s}</svg>${boxes}${sp}</div>`;pohon.style.zoom=HP?Math.min(.8,(stage.clientWidth-44)/w).toFixed(2):'';pohon.classList.add('on')}
 
 /* ================= navigation ================= */
 let cur=-1,curScene=null,nav=0,mulaiUlang=false;const cuaca=$('#cuaca');
@@ -120,7 +122,7 @@ function caption(i){const s=SL[i];
   else{capSec.innerHTML=`${s.sec.num?'Bagian '+s.sec.num+' · ':''}${esc(s.sec.title)}`;
     capTx.className='tx'+(s.item.note?' note':'');capTx.innerHTML=fmtS(s.item.text)}
   const nx=cari(i,1),N=$('#capNx');N.innerHTML=nx>i?`<u>${SL[nx].k!==s.k?'Kisah berikutnya':'Berikutnya'}</u>${fmtS(SL[nx].item.text)}`:'';
-  capTx.style.animation='none';capTx.offsetWidth;capTx.style.animation='';
+  $('#cap').scrollTop=capTx.scrollTop=0;capTx.style.animation='none';capTx.offsetWidth;capTx.style.animation='';
   const T=s.k.z-s.k.a;prog.style.width=(s.no/T*100)+'%';count.textContent=`${s.no} / ${T}`;
   chipT.innerHTML=`${esc(STATES[i].di||SCN_NAME[STATES[i].scene]||'')}${s.sec&&s.sec.num?` <small>· Bagian ${s.sec.num}</small>`:''}`;
   listSel(i);
@@ -137,7 +139,7 @@ async function go(i,opt={}){
     if(!first){$('#curtain').classList.add('on');await new Promise(r=>setTimeout(r,400));if(my!==nav)return}
     els.forEach(el=>el.remove());els.clear();mulaiUlang=false;
     setScene(st.scene);curScene=st.scene;cuaca.className=st.cuaca;
-    renderEnts(st,{instant:true});setCam(st.cam,true);
+    renderEnts(st,{instant:true});setCam(st.kam||st.cam,true);
     /* yang baru datang / dipanggil: sembunyikan dulu, lalu masuk setelah tirai terbuka */
     let n=0;if(maju&&(Object.keys(from).length||baru.length)){[...Object.keys(from),...baru].forEach(id=>els.forEach((el,k)=>{if(k.split('#')[0]===id)el.style.opacity=0}));
       $('#curtain').classList.remove('on');await new Promise(r=>setTimeout(r,450));if(my!==nav)return;n=renderEnts(st,{instant:false,from,baru})}
@@ -145,7 +147,7 @@ async function go(i,opt={}){
     showEph(st,SL[i],first?300:n?n*STEP:650);
   }else{
     cuaca.className=st.cuaca;const moved=renderEnts(st,{instant:false,from,baru});
-    const camMoved=setCam(st.cam,false);
+    const camMoved=setCam(st.kam||st.cam,false);
     showEph(st,SL[i],Math.max(moved*STEP-100,camMoved?1150:280));
   }
 }
@@ -230,9 +232,11 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')e.target.b
   else if(e.key==='Home'){stopPlay();go(KIS.a)}else if(e.key==='End'){stopPlay();go(KIS.z)}
   else if(e.key==='p'||e.key==='P')togglePlay();
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
-let rz,lastWH='';new ResizeObserver(()=>{const wh=stage.clientWidth+'x'+stage.clientHeight;if(wh===lastWH)return;lastWH=wh;if(cur<0)return;setCam(STATES[cur].cam,true);clearTimeout(rz);rz=setTimeout(()=>{if(!ui.children.length)return;ui.innerHTML='';STATES[cur].eph.say.forEach(s=>showBubble(STATES[cur],s,SL[cur]))},150)}).observe(stage);
+let rz,lastWH='';new ResizeObserver(()=>{const wh=stage.clientWidth+'x'+stage.clientHeight;if(wh===lastWH)return;lastWH=wh;if(cur<0)return;const t0=TATA;ukurHP();if(TATA!==t0){tataHP();clearTimeout(rz);rz=setTimeout(()=>{siapkan(KIS);go(cur,{force:true});setTimeout(()=>window.KISAH.forEach(siapkan),900)},160);return}
+  setCam(STATES[cur].kam||STATES[cur].cam,true);clearTimeout(rz);rz=setTimeout(()=>{if(!ui.children.length)return;ui.innerHTML='';STATES[cur].eph.say.forEach(s=>showBubble(STATES[cur],s,SL[cur]))},150)}).observe(stage);
 
 $('#capNx').onclick=()=>{stopPlay();next()};
+const tataHP=pasangHP();ukurHP();
 /* alamat: index.html#badr-12 = kisah Badr baris 12 */
 {const m=(location.hash||'').match(/^#(?:([\w-]+)-)?(\d+)$/),k=m&&(m[1]?window.K(m[1]):window.K('uhud'));go(k?Math.min(k.z,k.a+ +m[2]):0)}
 setTimeout(()=>window.KISAH.forEach(siapkan),1500);

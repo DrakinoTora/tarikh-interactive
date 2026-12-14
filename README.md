@@ -1,6 +1,6 @@
 # Kisah Peperangan (المغازي): peta animasi interaktif
 
-Halaman web yang menceritakan delapan peperangan Nabi ﷺ di atas peta semi-3D, baris demi baris seperti slide. Setiap klik memajukan satu kejadian: pasukan bergerak, tokoh berdialog, dan narasinya tampil di bawah peta.
+Halaman web yang menceritakan sepuluh peperangan Nabi ﷺ di atas peta semi-3D, baris demi baris seperti slide. Setiap klik memajukan satu kejadian: pasukan bergerak, tokoh berdialog, dan narasinya tampil di bawah peta.
 
 Tidak perlu instalasi. Cukup buka `index.html` di browser.
 

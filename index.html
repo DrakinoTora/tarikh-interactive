@@ -2,12 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Kisah Peperangan: Badr, Uhud, Khandaq, Khaibar, Mu'tah, Fathu Makkah, Hunain, Tabuk</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisah Peperangan: Badr, Uhud, Dzatur Riqa', Khandaq, Bani Quraizhah, Khaibar, Mu'tah, Fathu Makkah, Hunain, Tabuk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Lora:ital,wght@0,400;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hp.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -67,6 +68,7 @@
       <div id="big"><span></span></div>
       <div id="chip"><i></i><span id="chipT"></span></div>
       <div id="legend"></div>
+      <button id="bInfo" type="button" title="Arti gambar">i</button>
       <div id="cover">
         <div class="ar"></div>
         <h1></h1>
@@ -84,6 +86,7 @@
     </div>
     <div id="cap"><div id="prog"></div><div class="sec" id="capSec"></div><div class="tx" id="capTx"></div><div class="nx" id="capNx"></div></div>
   </div>
+  <button id="menu" type="button" aria-label="Daftar baris" aria-expanded="false"><i></i><i></i><i></i></button>
   <aside id="panel">
     <div id="ph"><div class="t">Kisah Peperangan<span>المغازي</span></div><div class="s" id="phs"></div><label class="all"><input type="checkbox" id="cAll" checked>Semua baris <i>(yang tidak dicentang dilewati)</i></label></div>
     <div id="list"></div>
@@ -102,11 +105,21 @@
 <script src="data/uhud/ayat.js"></script>
 <script src="data/uhud/silsilah.js"></script>
 <script src="data/uhud/naskah.js"></script>
+<script src="data/dzatur-riqa/kisah.js"></script>
+<script src="data/dzatur-riqa/tokoh.js"></script>
+<script src="data/dzatur-riqa/ayat.js"></script>
+<script src="data/dzatur-riqa/silsilah.js"></script>
+<script src="data/dzatur-riqa/naskah.js"></script>
 <script src="data/khandaq/kisah.js"></script>
 <script src="data/khandaq/tokoh.js"></script>
 <script src="data/khandaq/ayat.js"></script>
 <script src="data/khandaq/silsilah.js"></script>
 <script src="data/khandaq/naskah.js"></script>
+<script src="data/bani-quraizhah/kisah.js"></script>
+<script src="data/bani-quraizhah/tokoh.js"></script>
+<script src="data/bani-quraizhah/ayat.js"></script>
+<script src="data/bani-quraizhah/silsilah.js"></script>
+<script src="data/bani-quraizhah/naskah.js"></script>
 <script src="data/khaibar/kisah.js"></script>
 <script src="data/khaibar/tokoh.js"></script>
 <script src="data/khaibar/ayat.js"></script>
@@ -138,6 +151,8 @@
 <script src="js/peta-hunain-tabuk.js"></script>
 <script src="js/penanda.js"></script>
 <script src="js/objek-hunain-tabuk.js"></script>
+<script src="js/riqa-quraizhah.js"></script>
+<script src="js/hp.js"></script>
 <script src="js/mesin.js"></script>
 </body>
 </html>

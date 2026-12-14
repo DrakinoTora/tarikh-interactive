@@ -122,7 +122,9 @@ function apply(st,line,slide){
 const MAX_FULL=7, REF={s:.73,cos:.84};
 const zoomOf=(scene,z)=>scene==='peta'||scene==='mimpi'||scene==='mimpis'||z<=1?z:1+(z-1)*.8;
 /* ukuran satu bingkai prajurit / satu titik orang, dalam px dunia. 1 bingkai infanteri ~ 60 orang, kavaleri ~ 20, pemanah ~ 12 */
-function unitSize(e,st){const z=st.cam.z,S=REF.s*zoomOf(st.scene,z);const px=e.t==='org'?8.5*Math.pow(z,.45):(st.scene==='peta'?14.5*Math.pow(z,.2):17*Math.pow(z,.45));return px/S}
+/* skala layar (px per satuan dunia, sebelum KS): PC memakai ukuran acuan, HP memakai kamera slide itu sendiri */
+const skala=st=>st.kam?st.kam.s/KSHP:REF.s*zoomOf(st.scene,st.cam.z);
+function unitSize(e,st){const z=st.cam.z,S=skala(st);const px=e.t==='org'?8.5*Math.pow(z,.45):(st.scene==='peta'?14.5*Math.pow(z,.2):17*Math.pow(z,.45));return px/S}
 const SLOT=(()=>{const o=[];for(let r=-3;r<=3;r++)for(let c=-7;c<=7;c++){const x=c*41+(r&1?20:0),y=r*33;if((x/268)**2+(y/112)**2<=1)o.push([x+(hash('a'+r+','+c)-.5)*15,y+(hash('b'+c+','+r)-.5)*12,hash('s'+r+'/'+c)])}return o.sort((a,b)=>a[2]-b[2])})();
 /* di Badr prajurit tidak berdiri di atas telaga: yang jatuh di sana digeser ke tepi selatannya */
 const slotOf=(e,i,sc)=>{const s=SLOT[((e.side==='m'||e.side==='x'?0:12)+i)%SLOT.length],X=e.x+s[0],Y=e.y+s[1];
@@ -141,7 +143,7 @@ function spots(id,e,scene){const N=e.n,fs=e.fs,org=e.t==='org',sp=fs*(org?1.75:1
     out.push([x,y])}
   return out}
 function layout(st,i,hist){
-  const S=REF.s*zoomOf(st.scene,st.cam.z),C=st.scene.startsWith('mimpi')?1:REF.cos;
+  const S=skala(st),C=st.scene.startsWith('mimpi')?1:REF.cos;
   for(const id of st.eph.act)hist[id]=i;
   const order=[...new Set(st.eph.act)],chars=Object.keys(st.ents).filter(id=>st.ents[id].k==='c');
   const recent=chars.filter(id=>!order.includes(id)&&hist[id]!==undefined&&i-hist[id]<=2).sort((a,b)=>hist[b]-hist[a]);
@@ -192,7 +194,10 @@ function layout(st,i,hist){
 function tempurPts(M,Q,sc){const o=[];for(let i=0;i<Math.min(6,M.n);i++){const a=slotOf(M,i,sc);let b=null,d=1e9;for(let k=0;k<Q.n;k++){const s=slotOf(Q,k,sc),q=Math.hypot(s[0]-a[0],s[1]-a[1]);if(q<d){d=q;b=s}}if(b)o.push([Math.round(M.x+(a[0]+b[0])/2),Math.round(M.y+(a[1]+b[1])/2)])}return o}
 /* keadaan tiap slide dihitung sekali per kisah, saat kisah itu pertama dibuka */
 const STATES=[];
-function siapkan(k){if(k.siap)return;k.siap=true;const c=CH;CH=k.CH;MK=k.makro||{};
+function siapkan(k){if(k.siap===TATA)return;k.siap=TATA;const c=CH;CH=k.CH;MK=k.makro||{};
   const hist={};let st={scene:null,cam:{x:800,y:500,z:1},ents:{},fx:[],labels:[],saved:{},di:'',cuaca:''};
-  for(let i=k.a;i<=k.z;i++){const {eph,...rest}=st;const n=structuredClone(rest);n.eph=blankEph();apply(n,SL[i].dsl,k.key+'-'+SL[i].no);layout(n,i,hist);STATES[i]=n;st=n}
+  for(let i=k.a;i<=k.z;i++){const {eph,...rest}=st;const n=structuredClone(rest);n.eph=blankEph();apply(n,SL[i].dsl,k.key+'-'+SL[i].no);
+    const lama=n.kam;delete n.kam;if(HP){n.teks=SL[i].item.text;for(const id in n.ents){delete n.ents[id].px;delete n.ents[id].py}
+      n.kam=kameraHP(n,null);layout(n,i,hist);n.kam=kameraHP(n,lama)}
+    layout(n,i,hist);STATES[i]=n;st=n}
   CH=c}

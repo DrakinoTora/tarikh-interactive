@@ -1,0 +1,64 @@
+/* ================= tampilan HP =================
+   Syaratnya harus sama dengan MQHP di js/hp.js. Peta memenuhi layar, narasi jadi strip kecil di bawah,
+   daftar baris jadi panel selayar penuh di balik tombol garis tiga. */
+@media (max-width:980px),(max-height:500px){
+  html,body{overscroll-behavior:none}
+  #app{display:block;height:100vh;height:100dvh}
+  #left{height:100%;position:relative}
+  #stage{touch-action:pinch-zoom;-webkit-tap-highlight-color:transparent}
+
+  /* garis tiga: di atas panel juga, supaya menutup di tempat yang sama */
+  #menu{all:unset;box-sizing:border-box;position:fixed;z-index:30;right:8px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border-radius:12px;display:grid;align-content:center;justify-items:center;gap:5px;background:rgba(27,24,20,.82);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #menu i{width:21px;height:2.4px;border-radius:2px;background:#f5eddc}
+  #menu:focus-visible{outline:2px solid #f2cf6a}
+  .buka #menu{background:#1d5c45}
+  #panel{position:fixed;inset:0;z-index:20;border:0;transform:translateX(100%);visibility:hidden;transition:transform .28s var(--ease),visibility 0s .28s;padding-top:env(safe-area-inset-top)}
+  .buka #panel{transform:none;visibility:visible;transition:transform .28s var(--ease)}
+  #ph{padding:12px 64px 10px 14px}
+  #ph .t{font-size:18px}#ph .t span{font-size:18px}
+  #list{overscroll-behavior:contain;padding-bottom:50vh}
+  .it{font-size:15.5px;line-height:1.45;padding:10px 14px 10px 66px}.it.l1{padding-left:78px;font-size:15px}
+  .it .no{left:34px;top:14px;font-size:11px}.it.l1 .no{left:46px}.it>input{left:10px;top:13px}
+  .kb .it{padding-left:26px}
+  #panel input[type=checkbox]{width:18px;height:18px}
+  .sh{font-size:14px;padding:11px 14px 10px 10px;top:56px}
+  .kh{height:56px;padding-left:10px}.kh .mulai{width:34px;height:34px}.kh .jk{font-size:14.5px}.kh .jk span{font-size:14px;margin-left:6px}
+  .bc{padding:8px 11px}
+
+  /* di atas peta */
+  #chip{left:8px;top:calc(10px + env(safe-area-inset-top));max-width:calc(100% - 68px);padding:6px 11px 6px 10px;font-size:11.5px}
+  #chipT{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #kompas{right:11px;top:calc(60px + env(safe-area-inset-top));width:38px;height:38px;opacity:.85}
+  #bInfo{all:unset;box-sizing:border-box;position:absolute;left:8px;bottom:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(27,24,20,.62);color:#f5eddc;font:italic 700 16px Lora,serif;cursor:pointer}
+  #legend{display:none;left:8px;bottom:48px;max-width:min(300px,calc(100% - 16px));background:rgba(27,24,20,.9);font-size:12.5px;gap:8px 14px;padding:11px 13px}
+  #legend.on{display:flex}
+  .bub{max-width:min(270px,74vw);min-width:84px;font-size:14px;line-height:1.36;padding:6px 11px 8px;border-radius:12px}
+  .bub .who{font-size:9.5px}
+  .bub.catat{font-size:13px;max-width:min(240px,66vw)}
+  #card{top:calc(50px + env(safe-area-inset-top));width:calc(100% - 16px);max-height:calc(100% - 120px);overflow:hidden;padding:9px 13px 10px}
+  #card .tx{font-size:14.5px;line-height:1.42}#card .ar{font-size:20px;line-height:1.85;margin-bottom:3px}#card .hd{font-size:10px;margin-bottom:3px}
+  #card.on~#kompas{display:none}
+  #pohon{left:8px;top:calc(50px + env(safe-area-inset-top));padding:7px 9px 9px}
+  #big span{font-size:clamp(34px,9vw,64px);padding:14px 18px}
+  #cover{padding:20px}#cover .note2{font-size:11.5px}
+
+  /* strip narasi: judul bagian + tombol di satu baris, lalu teks */
+  #cap{height:calc(122px + env(safe-area-inset-bottom));padding:5px 10px 4px 14px;display:grid;grid-template:34px minmax(0,1fr)/minmax(0,1fr) auto;column-gap:8px;overflow:hidden}
+  #cap .sec{grid-area:1/1;align-self:center;margin:0;font-size:10px;letter-spacing:.7px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #cap .tx{grid-area:2/1/3/3;font-size:16px;line-height:1.4;overflow:auto;touch-action:pan-y pinch-zoom;padding-top:2px}
+  #cap .tx.note{font-size:15px}
+  #cap .nx{display:none}
+  #cap #ctrl{position:static;grid-area:1/2;gap:5px}
+  #ctrl button{width:34px;height:34px;font-size:13px;background:#1d5c45}#ctrl button.on{background:#c9962b}
+  #count{background:none;color:var(--muted);min-width:0;padding:0 3px;font-size:11.5px;font-variant-numeric:tabular-nums}
+}
+/* HP dimiringkan: peta selayar penuh, narasi menumpang tipis */
+@media (max-width:980px) and (orientation:landscape) and (max-height:500px),(max-height:500px) and (orientation:landscape){
+  #cap{position:absolute;left:0;right:0;bottom:0;height:68px;background:rgba(245,237,220,.9);border-top-width:2px;padding:4px calc(10px + env(safe-area-inset-right)) 4px calc(14px + env(safe-area-inset-left));grid-template:14px minmax(0,1fr)/minmax(0,1fr) auto}
+  #cap .sec{-webkit-line-clamp:1;font-size:9px}
+  #cap .tx{grid-area:2/1;font-size:14.5px;line-height:1.32}
+  #cap #ctrl{grid-area:1/2/3/3;align-self:center}
+  #bInfo{bottom:76px}#legend{bottom:114px}
+  #card{max-width:620px}
+  #cover{padding:8px 20px 70px}#cover .ar{font-size:38px}#cover h1{font-size:22px}#cover .go{margin-top:8px;padding:6px 16px}#cover .note2{margin-top:7px}
+}
