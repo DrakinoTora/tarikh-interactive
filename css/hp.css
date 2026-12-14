@@ -46,7 +46,7 @@
   #cap{height:calc(122px + env(safe-area-inset-bottom));padding:5px 10px 4px 14px;display:grid;grid-template:34px minmax(0,1fr)/minmax(0,1fr) auto;column-gap:8px;overflow:hidden}
   #cap .sec{grid-area:1/1;align-self:center;margin:0;font-size:10px;letter-spacing:.7px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #cap .tx{grid-area:2/1/3/3;font-size:16px;line-height:1.4;overflow:auto;touch-action:pan-y pinch-zoom;padding-top:2px}
-  #cap .tx.note{font-size:15px}
+  #cap .tx.riwayat{font-size:15px}
   #cap .nx{display:none}
   #cap #ctrl{position:static;grid-area:1/2;gap:5px}
   #ctrl button{width:34px;height:34px;font-size:13px;background:#1d5c45}#ctrl button.on{background:#c9962b}

@@ -120,7 +120,7 @@ const capSec=$('#capSec'),capTx=$('#capTx'),prog=$('#prog'),count=$('#count'),ch
 function caption(i){const s=SL[i];
   if(!s.sec){capSec.innerHTML='Pembuka';capTx.className='tx';capTx.innerHTML=`${esc(s.item.text)} Klik peta, tekan <b>→</b> / spasi, atau pilih baris di sebelah kanan.`}
   else{capSec.innerHTML=`${s.sec.num?'Bagian '+s.sec.num+' · ':''}${esc(s.sec.title)}`;
-    capTx.className='tx'+(s.item.note?' note':'');capTx.innerHTML=fmtS(s.item.text)}
+    capTx.className='tx'+(s.item.note?' riwayat':'');capTx.innerHTML=fmtS(s.item.text)}
   const nx=cari(i,1),N=$('#capNx');N.innerHTML=nx>i?`<u>${SL[nx].k!==s.k?'Kisah berikutnya':'Berikutnya'}</u>${fmtS(SL[nx].item.text)}`:'';
   $('#cap').scrollTop=capTx.scrollTop=0;capTx.style.animation='none';capTx.offsetWidth;capTx.style.animation='';
   const T=s.k.z-s.k.a;prog.style.width=(s.no/T*100)+'%';count.textContent=`${s.no} / ${T}`;
