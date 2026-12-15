@@ -1,6 +1,6 @@
 # Kisah Peperangan (المغازي): peta animasi interaktif
 
-Halaman web yang menceritakan kisah Nabi ﷺ di atas peta semi-3D. Setiap klik memajukan satu kejadian (interaktif).
+Halaman web yang menceritakan kisah Nabi ﷺ dan masa Khulafaur Rasyidin di atas peta semi-3D. Setiap klik memajukan satu kejadian (interaktif).
 
 Tidak perlu instalasi. Cukup buka `index.html` di browser.
 
@@ -29,10 +29,10 @@ Putar otomatis menyesuaikan jeda dengan panjang narasi, sekitar 4 sampai 12 deti
 
 ### Panel daftar kisah
 
-Panel di kanan memuat semua baris, tersusun menurut kisah, bagian, lalu baris.
+Panel di kanan memuat semua baris, tersusun menurut zaman (Zaman Nabi ﷺ, Khulafaur Rasyidin), kisah, bagian, lalu baris.
 
 - **Klik sebuah baris** untuk melompat ke kejadian itu.
-- **Klik judul kisah atau bagian** untuk menciutkan atau membukanya.
+- **Klik judul zaman, kisah, atau bagian** untuk menciutkan atau membukanya.
 - **Tombol ▶ di judul kisah** memutar kisah itu dari awal.
 - **Lepas centang** pada baris, bagian, atau kisah untuk melewatinya saat diputar. Baris itu tetap bisa dibuka dengan mengekliknya.
 

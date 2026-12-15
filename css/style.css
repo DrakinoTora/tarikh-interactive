@@ -1,6 +1,6 @@
 :root{
   --bg:#1b1814;--paper:#f5eddc;--paper2:#ece1c8;--ink:#2a2318;--muted:#85765c;--gold:#c9962b;
-  --m:#1d5c45;--n:#0d4632;--w:#1f6e69;--q:#a4252c;--h:#6b6546;--y:#44578a;--x:#7a6650;--k:#3a1f1f;--g:#9a5b12;--r:#6d3a7c;
+  --m:#1d5c45;--n:#0d4632;--w:#1f6e69;--q:#a4252c;--h:#6b6546;--y:#44578a;--x:#7a6650;--k:#3a1f1f;--g:#9a5b12;--r:#6d3a7c;--p:#8e2340;
   --ease:cubic-bezier(.45,.05,.25,1);
 }
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 
 /* warna pihak: --c gelap, --c1 terang */
 .s-m{--c:#17694b;--c1:#55b98d}.s-n{--c:#0d4632;--c1:#2f7a5b}.s-w{--c:#1f6e69;--c1:#46a8a1}.s-q{--c:#a3262c;--c1:#dd5f5b}
-.s-h{--c:#6b6546;--c1:#a39c72}.s-y{--c:#44578a;--c1:#7d92c8}.s-x{--c:#7a6650;--c1:#b09a7e}.s-k{--c:#3a1f1f;--c1:#6d4747}.s-g{--c:#9a5b12;--c1:#e0a545}.s-r{--c:#6d3a7c;--c1:#b98bc9}
+.s-h{--c:#6b6546;--c1:#a39c72}.s-y{--c:#44578a;--c1:#7d92c8}.s-x{--c:#7a6650;--c1:#b09a7e}.s-k{--c:#3a1f1f;--c1:#6d4747}.s-g{--c:#9a5b12;--c1:#e0a545}.s-r{--c:#6d3a7c;--c1:#b98bc9}.s-p{--c:#8e2340;--c1:#d47f97}
 
 /* pasukan: bingkai bergambar (20x20, diskalakan lewat transform tiap <i>); org: titik 9px */
 .grp i{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.15s var(--ease)}
@@ -190,7 +190,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .bub{position:absolute;left:0;top:0;max-width:330px;min-width:120px;background:#fffdf6;color:#2a2318;border-radius:14px;padding:8px 13px 10px;
   font:15px/1.42 Lora,Georgia,serif;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);animation:pop .38s var(--ease) both}
 .bub .who{display:block;font:700 10.5px/1.2 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;margin-bottom:3px;color:var(--m)}
-.bub.s-q .who{color:var(--q)}.bub.s-h .who{color:var(--h)}.bub.s-y .who{color:var(--y)}.bub.s-x .who{color:var(--x)}.bub.s-n .who{color:#9c7016}.bub.s-w .who{color:var(--w)}.bub.s-k .who{color:var(--k)}.bub.s-g .who{color:var(--g)}.bub.s-r .who{color:var(--r)}
+.bub.s-q .who{color:var(--q)}.bub.s-h .who{color:var(--h)}.bub.s-y .who{color:var(--y)}.bub.s-x .who{color:var(--x)}.bub.s-n .who{color:#9c7016}.bub.s-w .who{color:var(--w)}.bub.s-k .who{color:var(--k)}.bub.s-g .who{color:var(--g)}.bub.s-r .who{color:var(--r)}.bub.s-p .who{color:var(--p)}
 .bub::after{content:"";position:absolute;left:var(--tx,50%);bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fffdf6}
 .bub.below::after{bottom:auto;top:-9px;border-top:0;border-bottom:9px solid #fffdf6;border-top-color:transparent}
 .bub.shout{background:#fff4e0;border:2px solid #a3262c}
@@ -299,6 +299,14 @@ input[type=checkbox]{accent-color:#1d5c45;margin:0;width:14px;height:14px;cursor
 .kh .cv{flex:none;width:9px;height:9px;margin:-4px 4px 0 4px;border:solid #f2cf6a;border-width:0 2.4px 2.4px 0;transform:rotate(45deg);transition:transform .2s}.kh.ciut .cv{transform:rotate(-45deg);margin-top:0}
 .kh.kini{box-shadow:inset 4px 0 #c9962b}.kh.off .jk{opacity:.6}.kh.ciut+.kg+.kh{border-top:1px solid #2f6650}
 .kg[hidden]{display:none}
+/* kelompok zaman: Zaman Nabi ﷺ / Khulafaur Rasyidin; zs = nama khalifah di dalamnya */
+.zh{height:44px;box-sizing:border-box;background:#3a2c17;color:#f5e3b4;display:flex;align-items:center;gap:9px;padding:0 12px 0 8px;cursor:pointer;border-bottom:2px solid #c9962b}
+.zh .jk{flex:1;min-width:0;font:700 12.5px/1.2 Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase}.zh .jk span{font:700 15px/1 Amiri,serif;letter-spacing:0;text-transform:none;color:#f2cf6a;margin-left:8px}
+.zh .jk small{display:block;font:500 10.5px/1.4 Inter,sans-serif;letter-spacing:.2px;text-transform:none;color:#cdb98d}
+.zh input{accent-color:#c9962b}.zh.off .jk{opacity:.6}
+.zh .cv{flex:none;width:9px;height:9px;margin:-4px 4px 0 4px;border:solid #f2cf6a;border-width:0 2.4px 2.4px 0;transform:rotate(45deg);transition:transform .2s}.zh.ciut .cv{transform:rotate(-45deg);margin-top:0}
+.zg+.zh{margin-top:6px}.zg[hidden]{display:none}
+.zs{font:700 10.5px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#7a5a1c;background:#f3e6c4;padding:7px 14px;border-bottom:1px solid #d4c39f}
 .kb{display:flex;align-items:center}.kb .it{flex:1;padding-left:26px}
 .bc{margin-right:12px;font:600 11px Inter,sans-serif;color:#1d5c45;background:#fffdf6;border:1px solid #cbb98d;border-radius:6px;padding:4px 9px;cursor:pointer}.bc:hover{background:#e7efe6}
 .it.off{opacity:.45;text-decoration:line-through;text-decoration-color:rgba(80,60,30,.35)}
@@ -343,7 +351,7 @@ input[type=checkbox]{accent-color:#1d5c45;margin:0;width:14px;height:14px;cursor
 .kband.ve{top:0;bottom:0;left:20%;width:9%;background:linear-gradient(90deg,#f3d27a,#b98a26 55%,#e8c060)}
 .kdoor{position:absolute;right:10%;width:24%;top:58%;height:18%;background:linear-gradient(90deg,#f6dc8c,#c08f2a);border:1px solid #6b4c10}
 .tagw{position:absolute;left:0;top:0}
-#legend b.s-m,#legend b.s-q,#legend b.s-x,#legend b.s-g,#legend b.s-r,#legend b.s-y,#legend b.s-h{background:var(--c)}
+#legend b.s-m,#legend b.s-q,#legend b.s-x,#legend b.s-g,#legend b.s-r,#legend b.s-p,#legend b.s-y,#legend b.s-h{background:var(--c)}
 #legend u{display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 28%,var(--c1),var(--c) 65%);box-shadow:0 0 0 1px rgba(255,245,220,.7);margin-right:6px}
 .yard{position:absolute;background:#e6d9b6}
 

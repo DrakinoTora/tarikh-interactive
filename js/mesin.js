@@ -165,12 +165,17 @@ const lompat=j=>SL[j].sec?lewati.has(j):!sisa(SL[j].k.a,SL[j].k.z);
 function cari(i,d){let j=i+d;while(j>0&&j<SL.length&&lompat(j))j+=d;return j>=SL.length?i:Math.max(0,j)}
 const next=()=>go(cari(cur,1)),prev=()=>go(cari(cur,-1));
 
-/* panel: kisah (buku) > bagian (heads) > baris (items). Kisah dan bagian sama-sama bisa diciutkan: klik judulnya. */
-const list=$('#list');const items=[],heads=[],buku=[];
-(()=>{const frag=document.createDocumentFragment();
+/* panel: zaman (zamans) > kisah (buku) > bagian (heads) > baris (items). Semuanya bisa diciutkan: klik judulnya. */
+const list=$('#list');const items=[],heads=[],buku=[],zamans=[];
+(()=>{const frag=document.createDocumentFragment();let zg=null,kh0=null;
   for(const k of window.KISAH){
+    const zk=k.zaman||'nabi';let Z=zamans.find(z=>z.key==='zaman:'+zk);
+    if(!Z){const d=(window.ZAMAN||[]).find(z=>z.key===zk)||{judul:zk,ar:'',waktu:''};const h=div('zh',`<input type="checkbox" title="Centang / lepas semua kisah di kelompok ini"><div class="jk">${esc(d.judul)}<span>${d.ar}</span><small></small></div><u class="cv"></u>`);
+      h.title='Klik untuk menciutkan / membuka kelompok ini';zg=div('zg');Z={h,gr:zg,key:'zaman:'+zk,cb:h.firstChild,a:k.a,z:k.z,ks:[],mau:false,d};zamans.push(Z);frag.append(h,zg);kh0=null}
+    Z.z=k.z;Z.ks.push(k);
+    if(k.khalifah&&k.khalifah!==kh0){kh0=k.khalifah;zg.appendChild(div('zs',esc((window.KHALIFAH||{})[k.khalifah]||k.khalifah)))}
     const h=div('kh',`<input type="checkbox" title="Centang / lepas semua baris kisah ini"><div class="jk">${esc(k.judul)}<span>${k.ar}</span><small>${esc(k.waktu)} · ${k.MD.secs.length} bagian · ${k.z-k.a} baris</small></div><button type="button" class="mulai" title="Putar kisah ini dari awal">&#9654;</button><u class="cv"></u>`);
-    h.title='Klik untuk menciutkan / membuka kisah ini';const kg=div('kg'),b={h,gr:kg,k,key:k.key,cb:h.firstChild,a:k.a,z:k.z,heads:[],mau:true};buku.push(b);frag.append(h,kg);
+    h.title='Klik untuk menciutkan / membuka kisah ini';const kg=div('kg'),b={h,gr:kg,k,key:k.key,cb:h.firstChild,a:k.a,z:k.z,heads:[],mau:true};buku.push(b);zg.append(h,kg);
     const it0=div('it buka','<b>Pembuka</b>');it0.dataset.i=k.a;items[k.a]=it0;b.bc=document.createElement('button');b.bc.type='button';b.bc.className='bc';const bar=div('kb');bar.append(it0,b.bc);kg.appendChild(bar);
     let lastSec=null,gr=null;
     for(let i=k.a+1;i<=k.z;i++){const s=SL[i];
@@ -180,34 +185,36 @@ const list=$('#list');const items=[],heads=[],buku=[];
   list.appendChild(frag);
   list.addEventListener('click',e=>{const T=e.target;if(T.tagName==='INPUT')return;
     const kb=buku.find(b=>b.bc===T);if(kb){ciutBagian(kb);return}
-    const hd=T.closest('.sh,.kh');if(hd){const s=heads.find(h=>h.h===hd)||buku.find(h=>h.h===hd);if(T.closest('.mulai')){stopPlay();go(s.a);return}
+    const hd=T.closest('.sh,.kh,.zh');if(hd){const s=heads.find(h=>h.h===hd)||buku.find(h=>h.h===hd)||zamans.find(h=>h.h===hd);if(T.closest('.mulai')){stopPlay();go(s.a);return}
       lipat(s,!s.ciut,true);if(s.ciut){list.style.scrollBehavior='auto';tampak(s)}return}
     const t=T.closest('[data-i]');if(t){stopPlay();go(+t.dataset.i)}});
-  list.addEventListener('change',e=>{const c=e.target;if(c.tagName!=='INPUT')return;const s=heads.find(h=>h.cb===c)||buku.find(h=>h.cb===c);
+  list.addEventListener('change',e=>{const c=e.target;if(c.tagName!=='INPUT')return;const s=heads.find(h=>h.cb===c)||buku.find(h=>h.cb===c)||zamans.find(h=>h.cb===c);
     if(s){for(let i=s.a;i<=s.z;i++)if(SL[i].sec)c.checked?lewati.delete(i):lewati.add(i)}else c.checked?lewati.delete(+c.dataset.c):lewati.add(+c.dataset.c);ubahCentang()});
   $('#cAll').addEventListener('change',e=>{if(e.target.checked)lewati.clear();else SL.forEach((x,i)=>{if(x.sec)lewati.add(i)});ubahCentang()});
 })();
 function segarCentang(){items.forEach((it,i)=>{if(!SL[i].sec)return;const on=!lewati.has(i);it.firstChild.checked=on;it.classList.toggle('off',!on)});
-  [...heads,...buku].forEach(s=>{const n=sisa(s.a,s.z),t=s.z-s.a+(SL[s.a].sec?1:0);s.cb.checked=n===t;s.cb.indeterminate=n>0&&n<t;s.h.classList.toggle('off',!n)});
+  [...heads,...buku,...zamans].forEach(s=>{const n=sisa(s.a,s.z),t=s.t??=(()=>{let t=0;for(let i=s.a;i<=s.z;i++)if(SL[i].sec)t++;return t})();s.cb.checked=n===t;s.cb.indeterminate=n>0&&n<t;s.h.classList.toggle('off',!n)});
   const T=SL.length-buku.length,n=T-lewati.size,A=$('#cAll');A.checked=n===T;A.indeterminate=n>0&&n<T;
-  $('#phs').textContent=n===T?`${buku.length} kisah · ${T} baris · al-Bidayah wan Nihayah, Zadul Ma'ad, as-Sirah ash-Shahihah`:`${n} dari ${T} baris akan diputar, ${T-n} dilewati`}
+  $('#phs').textContent=n===T?`${buku.length} kisah · ${T} baris · al-Bidayah wan Nihayah, Zadul Ma'ad, as-Sirah ash-Shahihah, 'Ashr al-Khilafah`:`${n} dari ${T} baris akan diputar, ${T-n} dilewati`}
 function ubahCentang(){simpan();segarCentang();if(cur>=0)caption(cur)}
 segarCentang();
 /* ciut = keadaan sekarang, mau = pilihan pengguna. Yang sedang diputar dibuka sendiri saat dimasuki, lalu kembali ke pilihan pengguna setelah lewat;
    kalau diciutkan pengguna saat sedang diputar, ia tetap ciut. */
-const KCIUT='kisah-ciut';let aktif=null,kAktif=null,baruMuat=true,ingat=null;
+const KCIUT='kisah-ciut';let aktif=null,kAktif=null,zAktif=null,baruMuat=true,ingat=null;
 try{ingat=JSON.parse(localStorage.getItem(KCIUT))}catch(_){}
 function lipat(s,on,user){s.ciut=on;s.gr.hidden=on;s.h.classList.toggle('ciut',on);if(user){s.mau=on;simpanCiut()}}
-function simpanCiut(){try{localStorage.setItem(KCIUT,JSON.stringify([...buku,...heads].filter(s=>s===kAktif?s.ciut:s.mau).map(s=>s.key)))}catch(_){}
+function simpanCiut(){try{localStorage.setItem(KCIUT,JSON.stringify([...zamans,...buku,...heads].filter(s=>s===kAktif||s===zAktif?s.ciut:s.mau).map(s=>s.key)))}catch(_){}
   buku.forEach(b=>b.bc.textContent=b.heads.every(s=>s.ciut)?'Buka semua bagian':'Ciutkan semua bagian')}
-[...buku,...heads].forEach(s=>{if(Array.isArray(ingat))s.mau=ingat.includes(s.key);lipat(s,s.mau)});
+zamans.forEach(z=>z.h.querySelector('small').textContent=`${z.d.waktu} · ${z.ks.length} kisah`);
+[...zamans,...buku,...heads].forEach(s=>{if(Array.isArray(ingat))s.mau=ingat.includes(s.key);lipat(s,s.mau)});
 /* gulir supaya judul s terlihat (judul menempel di atas, jadi posisinya dihitung dari saudaranya) */
 function tampak(s){const top=s.gr.hidden?s.h.offsetTop:s.gr.offsetTop-s.h.offsetHeight;const r=s.gr.previousSibling.getBoundingClientRect(),l=list.getBoundingClientRect();if(r.top<l.top||r.bottom>l.bottom||top<list.scrollTop)list.scrollTop=Math.max(0,top-(s.k?0:60))}
 function ciutBagian(b){const on=!b.heads.every(s=>s.ciut);b.heads.forEach(s=>{s.mau=on;lipat(s,on)});simpanCiut();list.style.scrollBehavior='auto';
   if(on||!lastOn||b!==kAktif||!aktif)list.scrollTop=b===kAktif&&aktif?aktif.h.offsetTop-list.clientHeight*.38:b.h.offsetTop;else list.scrollTop=lastOn.offsetTop-list.clientHeight*.38}
 let lastOn=null;
 function listSel(i){if(lastOn)lastOn.classList.remove('on');const k=SL[i].k;for(let j=k.a;j<=k.z;j++)items[j].classList.toggle('past',j<i);
-  const b=buku.find(x=>x.k===k),s=heads.find(h=>i>=h.a&&i<=h.z)||null;
+  const b=buku.find(x=>x.k===k),s=heads.find(h=>i>=h.a&&i<=h.z)||null,z=zamans.find(x=>x.ks.includes(k));
+  if(z!==zAktif){if(zAktif){zAktif.h.classList.remove('kini');if(zAktif.mau)lipat(zAktif,true)}zAktif=z;z.h.classList.add('kini');if(z.ciut&&!(baruMuat&&ingat))lipat(z,false)}
   if(b!==kAktif){if(kAktif){kAktif.h.classList.remove('kini');if(kAktif.mau)lipat(kAktif,true)}kAktif=b;b.h.classList.add('kini');if(b.ciut&&!(baruMuat&&ingat))lipat(b,false)}
   if(s!==aktif){if(aktif){aktif.h.classList.remove('kini');if(aktif.mau)lipat(aktif,true)}aktif=s;if(s){s.h.classList.add('kini');if(s.ciut)lipat(s,false)}}
   baruMuat=false;simpanCiut();

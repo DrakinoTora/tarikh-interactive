@@ -3,7 +3,7 @@
 # 2) Mengecek jumlah baris naskah (data/<kisah>/naskah.js) per bagian sama dengan jumlah butir md.
 import json, pathlib, re
 here = pathlib.Path(__file__).resolve().parent
-for key in re.findall(r"\{key:'([\w-]+)'", (here / 'data' / 'daftar.js').read_text(encoding='utf-8')):
+for key in re.findall(r"\{key:'([\w-]+)'", (here / 'data' / 'daftar.js').read_text(encoding='utf-8').split('window.KISAH=')[1]):
     print('==', key)
     md = (here.parent / f'kisah-{key}.md').read_text(encoding='utf-8')
     d = here / 'data' / key
