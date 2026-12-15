@@ -1,7 +1,0 @@
-.git
-.wrangler
-.assetsignore
-wrangler.jsonc
-node_modules
-README.md
-perbarui-kisah.py
